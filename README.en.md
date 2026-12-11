@@ -2,11 +2,20 @@
 
 [简体中文](README.md) · English
 
-pyqcc is a statistical process control (SPC) library for Python 3.13. Fit any of the nine Shewhart charts, monitor several variables with Hotelling’s T², or detect small shifts with EWMA and CUSUM. The library also provides control ellipses, operating characteristic (OC) curves, Pareto analysis, within-subgroup standard deviation estimates, overdispersion tests and process capability indices. Fit a model once and use the result for further analysis, a text report or a Matplotlib plot. [R package qcc](https://cran.r-project.org/package=qcc)
+pyqcc brings statistical process control (SPC) workflows from R’s `qcc` 2.7 to Python 3.13. Fit a baseline to historical subgroups, then monitor later batches with `newdata`. The immutable result stores the control limits for each subgroup and the positions of rule signals. A monitoring service can read those values directly, and a plotting function can draw the same result with Matplotlib.
+
+Alongside the nine univariate Shewhart charts, use EWMA or CUSUM for small shifts and Hotelling’s T² and control ellipses for correlated variables. The library also provides within-subgroup standard deviation estimates, process capability indices, overdispersion tests, operating characteristic (OC) curves and Pareto charts.
 
 From a source checkout, run `uv sync --locked` to install the core library or `uv sync --locked --extra plot` to include plotting. R is needed only to regenerate the reference data. [Fit your first chart](#fit-a-chart-and-monitor-new-data)
 
 pyqcc is licensed under the GNU General Public License, version 2 or later (`GPL-2.0-or-later`). Its statistical reference is Luca Scrucca’s qcc 2.7. Some numerical and graphics routines are adapted from R. [License](LICENSE) · [Upstream credits and data sources](THIRD_PARTY_NOTICES.md)
+
+## When to choose pyqcc
+
+- **Migrate an existing control plan.** Refit the chart to the same historical subgroups and compare each subgroup’s limits, the first signal and the order of subsequent signals. The supplied reference cases include both inputs and expected results. [Reference data and verification](#generating-and-verifying-reference-data)
+- **Monitor batches with different sample sizes.** Pass monitoring subgroups to a mean chart with `newdata`. The chart uses the calibration center and within-subgroup σ and computes limits for the size of each new subgroup. [Fitting and monitoring example](#fit-a-chart-and-monitor-new-data)
+- **Identify the observation that triggers an alarm.** With `rules="nelson"`, the result gives signal indices by rule. For example, with center 0 and σ = 1, the sequence `[2.5, 2.5, 0]` satisfies rule 5 when the third observation arrives. Its `violations["nelson_5"]` entry is `(2,)`. [Nelson’s eight rules](#nelsons-eight-rules)
+- **Report process capability against specification limits.** Pass a fitted mean or individuals chart and the specification limits to `process_capability`. It uses the calibration chart’s within-subgroup σ to calculate Cpk and reports its confidence interval along with the observed and expected proportions outside specification. [Process capability](#process-capability)
 
 ## Coverage of qcc 2.7
 

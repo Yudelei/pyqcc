@@ -17,6 +17,18 @@ pyqcc is licensed under the GNU General Public License, version 2 or later (`GPL
 - **Identify the observation that triggers an alarm.** With `rules="nelson"`, the result gives signal indices by rule. For example, with center 0 and σ = 1, the sequence `[2.5, 2.5, 0]` satisfies rule 5 when the third observation arrives. Its `violations["nelson_5"]` entry is `(2,)`. [Nelson’s eight rules](#nelsons-eight-rules)
 - **Report process capability against specification limits.** Pass a fitted mean or individuals chart and the specification limits to `process_capability`. It uses the calibration chart’s within-subgroup σ to calculate Cpk and reports its confidence interval along with the observed and expected proportions outside specification. [Process capability](#process-capability)
 
+## Generate an SPC report with pyqcc-spc
+
+The source repository includes the `pyqcc-spc` agent skill. It checks the data and subgroup assignments, fits charts with pyqcc, and traces each signal to its original lot. In a Codex chat opened in this repository, try “Use `$pyqcc-spc` to analyze this shaft-diameter CSV. List the lots that triggered a signal in calibration and monitoring, and write the report in English.” Charts, reports and summaries use the language you request or, by default, the language of the conversation. JSON field names and original lot IDs are preserved. [Skill guide](.agents/skills/pyqcc-spc/SKILL.md)
+
+From the repository root, generate an English Xbar–R report using the included synthetic shaft measurements.
+
+```shell
+uv run --locked --extra plot python .agents/skills/pyqcc-spc/examples/demo_end_to_end.py --lang en --output-dir outputs/spc-en
+```
+
+Open `outputs/spc-en/report.md` for the mean and range charts, capability analysis and signal log by lot. The same directory contains the text summary (`summary.txt`), signal table (`violations.md`) and numerical snapshot (`snapshot.json`). For a Simplified Chinese edition, use `--lang zh-CN --output-dir outputs/spc-zh-CN`.
+
 ## Coverage of qcc 2.7
 
 The R package exports 67 functions, including 14 S3 methods. The test suite compares numerical results against reference cases, checks Matplotlib artists with the Agg backend, and verifies the fields and formatting of text summaries.

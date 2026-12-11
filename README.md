@@ -15,6 +15,18 @@ pyqcc 采用 GNU 通用公共许可证第 2 版或任何后续版本（`GPL-2.0-
 - **需要记录哪一次观测触发报警。** 启用 `rules="nelson"` 后，结果按规则返回触发点的索引。例如中心为 0、σ 为 1 时，序列 `[2.5, 2.5, 0]` 在第三个观测到达时满足第 5 条规则，`violations["nelson_5"]` 为 `(2,)`。[Nelson 八条规则](#nelson-八条规则)
 - **按规格限报告过程能力。** 将拟合好的均值图或个体图和规格限传给 `process_capability`，可用校准段的组内 σ 计算 Cpk，并同时报告置信区间、实测超规格比例和预期超规格比例。[过程能力分析](#过程能力)
 
+## 用 pyqcc-spc 生成 SPC 报告
+
+`pyqcc-spc` 是随源码提供的 Agent Skill。它先检查数据和子组划分，再调用 pyqcc 拟合控制图，将报警点对应到原始批号。可以在本仓库的 Codex 对话中输入「用 `$pyqcc-spc` 分析这份轴径 CSV，按校准段和监控段列出报警批号，并生成英文报告」。图片、报告和摘要优先使用你指定的语言，未指定时跟随当前对话。JSON 字段名和原始批号均按原样保留。[Skill 使用说明](.agents/skills/pyqcc-spc/SKILL.md)
+
+在仓库根目录运行以下命令，可用随附的合成轴径数据生成中文 Xbar–R 报告。
+
+```shell
+uv run --locked --extra plot python .agents/skills/pyqcc-spc/examples/demo_end_to_end.py --lang zh-CN --output-dir outputs/spc-zh-CN
+```
+
+打开 `outputs/spc-zh-CN/report.md` 查看均值图、极差图、能力分析和逐批异常明细。同一目录还包含文本摘要 `summary.txt`、异常表 `violations.md` 和数值快照 `snapshot.json`。需要英文版时，使用 `--lang en --output-dir outputs/spc-en`。
+
 ## qcc 2.7 功能覆盖表
 
 下表按本机 R 命名空间的 67 个导出函数计数，包括 14 个 S3 方法。Python 列给出可调用入口。数值验证针对黄金案例；图形通过 Agg 图元测试，文本通过结果字段和格式测试。

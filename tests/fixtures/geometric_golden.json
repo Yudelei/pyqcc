@@ -1,0 +1,639 @@
+{
+  "reference": {
+    "qcc_version": "2.7",
+    "r_version": "4.6.2",
+    "index_base": 1
+  },
+  "cases": [
+    {
+      "id": "circuit_batch_waits",
+      "input": {
+        "data": [
+          [1],
+          [5],
+          [1],
+          [1],
+          [1],
+          [1],
+          [1],
+          [6],
+          [2],
+          [1],
+          [1],
+          [9]
+        ],
+        "newdata": [
+          [1],
+          [1],
+          [1],
+          [1],
+          [3],
+          [2],
+          [6]
+        ],
+        "run_length": 7
+      },
+      "warnings": ["The Geometric distribution is quite skewed, it is better to set conf at the required confidence level (0 < conf < 1) instead of as a multiplier of sigma."],
+      "expected": {
+        "statistics": [1, 5, 1, 1, 1, 1, 1, 6, 2, 1, 1, 9],
+        "new_statistics": [1, 1, 1, 1, 3, 2, 6],
+        "sizes": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "new_sizes": [1, 1, 1, 1, 1, 1, 1],
+        "center": 2.5,
+        "std_dev": 1.93649167310371,
+        "nsigmas": 3,
+        "confidence_level": null,
+        "limits_hex": [
+          ["0x0p+0", "0x1.09e73827dbd92p+3"]
+        ],
+        "violations": {
+          "beyond_limits": [12],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "circuit_batch_waits_probability",
+      "input": {
+        "data": [
+          [1],
+          [5],
+          [1],
+          [1],
+          [1],
+          [1],
+          [1],
+          [6],
+          [2],
+          [1],
+          [1],
+          [9]
+        ],
+        "nsigmas": 2,
+        "confidence_level": 0.95,
+        "newdata": [
+          [1],
+          [1],
+          [1],
+          [1],
+          [3],
+          [2],
+          [6]
+        ],
+        "run_length": 7
+      },
+      "warnings": [],
+      "confidence_hex": "0x1.e666666666666p-1",
+      "expected": {
+        "statistics": [1, 5, 1, 1, 1, 1, 1, 6, 2, 1, 1, 9],
+        "new_statistics": [1, 1, 1, 1, 3, 2, 6],
+        "sizes": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "new_sizes": [1, 1, 1, 1, 1, 1, 1],
+        "center": 2.5,
+        "std_dev": 1.93649167310371,
+        "nsigmas": null,
+        "confidence_level": 0.95,
+        "limits_hex": [
+          ["0x0p+0", "0x1.cp+2"]
+        ],
+        "violations": {
+          "beyond_limits": [12],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "fractional_sizes_ignored",
+      "input": {
+        "data": [
+          [2],
+          [4],
+          [3]
+        ],
+        "sizes": [0.5, 0, 99],
+        "newdata": [
+          [1],
+          [15]
+        ],
+        "newsizes": [12, 21],
+        "confidence_level": 0.9,
+        "run_length": 7
+      },
+      "warnings": [],
+      "confidence_hex": "0x1.ccccccccccccdp-1",
+      "expected": {
+        "statistics": [2, 4, 3],
+        "new_statistics": [1, 15],
+        "sizes": [0.5, 0, 99],
+        "new_sizes": [12, 21],
+        "center": 3,
+        "std_dev": 2.44948974278318,
+        "nsigmas": null,
+        "confidence_level": 0.9,
+        "limits_hex": [
+          ["0x0p+0", "0x1.cp+2"]
+        ],
+        "violations": {
+          "beyond_limits": [5],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "column_major",
+      "input": {
+        "data": [
+          [2, 8],
+          [1, 3]
+        ],
+        "newdata": [
+          [1, 10],
+          [5, 2]
+        ],
+        "confidence_level": 0.9,
+        "run_length": 7
+      },
+      "warnings": [],
+      "confidence_hex": "0x1.ccccccccccccdp-1",
+      "expected": {
+        "statistics": [2, 1, 8, 3],
+        "new_statistics": [1, 5, 10, 2],
+        "sizes": [2, 2],
+        "new_sizes": [2, 2],
+        "center": 3.5,
+        "std_dev": 2.95803989154981,
+        "nsigmas": null,
+        "confidence_level": 0.9,
+        "limits_hex": [
+          ["0x0p+0", "0x1p+3"]
+        ],
+        "violations": {
+          "beyond_limits": [7],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "known_sigma_unused_by_limits",
+      "input": {
+        "data": [
+          [2],
+          [4],
+          [8]
+        ],
+        "center": 3,
+        "std_dev": 100,
+        "newdata": [
+          [1],
+          [8],
+          [12]
+        ],
+        "nsigmas": 1.25,
+        "run_length": 7
+      },
+      "warnings": ["The Geometric distribution is quite skewed, it is better to set conf at the required confidence level (0 < conf < 1) instead of as a multiplier of sigma."],
+      "center_hex": "0x1.8p+1",
+      "expected": {
+        "statistics": [2, 4, 8],
+        "new_statistics": [1, 8, 12],
+        "sizes": [1, 1, 1],
+        "new_sizes": [1, 1, 1],
+        "center": 3,
+        "std_dev": 100,
+        "nsigmas": 1.25,
+        "confidence_level": null,
+        "limits_hex": [
+          ["0x0p+0", "0x1.83f58cc85b4bep+2"]
+        ],
+        "violations": {
+          "beyond_limits": [3, 5, 6],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "vector_center",
+      "input": {
+        "data": [
+          [8],
+          [10],
+          [3]
+        ],
+        "center": [8, 20, 10],
+        "newdata": [
+          [1],
+          [55],
+          [9]
+        ],
+        "confidence_level": 0.5,
+        "run_length": 7
+      },
+      "warnings": [],
+      "confidence_hex": "0x1p-1",
+      "center_hex": ["0x1p+3", "0x1.4p+4", "0x1.4p+3"],
+      "expected": {
+        "statistics": [8, 10, 3],
+        "new_statistics": [1, 55, 9],
+        "sizes": [1, 1, 1],
+        "new_sizes": [1, 1, 1],
+        "center": [8, 20, 10],
+        "std_dev": 6.48074069840786,
+        "nsigmas": null,
+        "confidence_level": 0.5,
+        "limits_hex": [
+          ["0x1p+1", "0x1.4p+3"],
+          ["0x1.4p+2", "0x1.bp+4"],
+          ["0x1p+1", "0x1.ap+3"]
+        ],
+        "violations": {
+          "beyond_limits": [5, 4],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "p_one_exact_jumps",
+      "input": {
+        "data": [
+          [1],
+          [1],
+          [1],
+          [1]
+        ],
+        "newdata": [
+          [0],
+          [1]
+        ],
+        "confidence_level": 0.95,
+        "run_length": 7
+      },
+      "warnings": [],
+      "confidence_hex": "0x1.e666666666666p-1",
+      "expected": {
+        "statistics": [1, 1, 1, 1],
+        "new_statistics": [0, 1],
+        "sizes": [1, 1, 1, 1],
+        "new_sizes": [1, 1],
+        "center": 1,
+        "std_dev": 0,
+        "nsigmas": null,
+        "confidence_level": 0.95,
+        "limits_hex": [
+          ["0x0p+0", "0x0p+0"]
+        ],
+        "violations": {
+          "beyond_limits": [1, 2, 3, 4, 6],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "positive_lower_limit",
+      "input": {
+        "data": [
+          [20],
+          [30],
+          [15],
+          [14]
+        ],
+        "center": 20,
+        "confidence_level": 0.5,
+        "run_length": 7
+      },
+      "warnings": [],
+      "confidence_hex": "0x1p-1",
+      "center_hex": "0x1.4p+4",
+      "expected": {
+        "statistics": [20, 30, 15, 14],
+        "new_statistics": [],
+        "sizes": [1, 1, 1, 1],
+        "new_sizes": [],
+        "center": 20,
+        "std_dev": 19.2435053979258,
+        "nsigmas": null,
+        "confidence_level": 0.5,
+        "limits_hex": [
+          ["0x1.4p+2", "0x1.bp+4"]
+        ],
+        "violations": {
+          "beyond_limits": [2],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "qgeom_left_continuity",
+      "input": {
+        "data": [
+          [1],
+          [2],
+          [3],
+          [2]
+        ],
+        "center": 2,
+        "confidence_level": 0.75000000000001,
+        "run_length": 7
+      },
+      "warnings": [],
+      "confidence_hex": "0x1.800000000005ap-1",
+      "center_hex": "0x1p+1",
+      "expected": {
+        "statistics": [1, 2, 3, 2],
+        "new_statistics": [],
+        "sizes": [1, 1, 1, 1],
+        "new_sizes": [],
+        "center": 2,
+        "std_dev": 1.4142135623731,
+        "nsigmas": null,
+        "confidence_level": 0.75000000000001,
+        "limits_hex": [
+          ["0x0p+0", "0x1p+1"]
+        ],
+        "violations": {
+          "beyond_limits": [3],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "qgeom_resolved_next_jump",
+      "input": {
+        "data": [
+          [1],
+          [2],
+          [3],
+          [2]
+        ],
+        "center": 2,
+        "confidence_level": 0.750000000001,
+        "run_length": 7
+      },
+      "warnings": [],
+      "confidence_hex": "0x1.800000000232fp-1",
+      "center_hex": "0x1p+1",
+      "expected": {
+        "statistics": [1, 2, 3, 2],
+        "new_statistics": [],
+        "sizes": [1, 1, 1, 1],
+        "new_sizes": [],
+        "center": 2,
+        "std_dev": 1.4142135623731,
+        "nsigmas": null,
+        "confidence_level": 0.750000000001,
+        "limits_hex": [
+          ["0x0p+0", "0x1.8p+1"]
+        ],
+        "violations": {
+          "beyond_limits": [],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "qgeom_large_center_jump",
+      "input": {
+        "data": [
+          [200000],
+          [200001],
+          [200002]
+        ],
+        "center": 100000.187103555,
+        "confidence_level": 0.729333834052106,
+        "run_length": 7
+      },
+      "warnings": [],
+      "confidence_hex": "0x1.756b3e8a3d7c4p-1",
+      "center_hex": "0x1.86a02fe604c3p+16",
+      "expected": {
+        "statistics": [200000, 200001, 200002],
+        "new_statistics": [],
+        "sizes": [1, 1, 1],
+        "new_sizes": [],
+        "center": 100000.187103555,
+        "std_dev": 200000.499999375,
+        "nsigmas": null,
+        "confidence_level": 0.729333834052106,
+        "limits_hex": [
+          ["0x1.c668p+13", "0x1.86a08p+17"]
+        ],
+        "violations": {
+          "beyond_limits": [3],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "qgeom_small_probability_jump",
+      "input": {
+        "data": [
+          [100000000],
+          [100000001]
+        ],
+        "center": 100000000.193944,
+        "confidence_level": 0.264241127266539,
+        "run_length": 7
+      },
+      "warnings": [],
+      "confidence_hex": "0x1.0e9539df78ca4p-2",
+      "center_hex": "0x1.7d78400c6993dp+26",
+      "expected": {
+        "statistics": [100000000, 100000001],
+        "new_statistics": [],
+        "sizes": [1, 1],
+        "new_sizes": [],
+        "center": 100000000.193944,
+        "std_dev": 100000000,
+        "nsigmas": null,
+        "confidence_level": 0.264241127266539,
+        "limits_hex": [
+          ["0x1.5df0fc8p+25", "0x1.7d784p+26"]
+        ],
+        "violations": {
+          "beyond_limits": [2],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "rounded_upper_tail",
+      "input": {
+        "data": [
+          [1],
+          [2],
+          [3],
+          [2]
+        ],
+        "center": 2,
+        "confidence_level": 1,
+        "run_length": 7
+      },
+      "warnings": [],
+      "confidence_hex": "0x1.fffffffffffffp-1",
+      "center_hex": "0x1p+1",
+      "expected": {
+        "statistics": [1, 2, 3, 2],
+        "new_statistics": [],
+        "sizes": [1, 1, 1, 1],
+        "new_sizes": [],
+        "center": 2,
+        "std_dev": 1.4142135623731,
+        "nsigmas": null,
+        "confidence_level": 1,
+        "limits_hex": [
+          ["0x0p+0", "Inf"]
+        ],
+        "violations": {
+          "beyond_limits": [],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "specified_limits_ties_and_runs",
+      "input": {
+        "data": [
+          [1],
+          [2],
+          [4],
+          [4]
+        ],
+        "newdata": [
+          [4],
+          [5],
+          [6],
+          [1]
+        ],
+        "center": 3,
+        "limits": [1, 5],
+        "run_length": 3
+      },
+      "warnings": [],
+      "center_hex": "0x1.8p+1",
+      "expected": {
+        "statistics": [1, 2, 4, 4],
+        "new_statistics": [4, 5, 6, 1],
+        "sizes": [1, 1, 1, 1],
+        "new_sizes": [1, 1, 1, 1],
+        "center": 3,
+        "std_dev": 2.19374109684803,
+        "nsigmas": 3,
+        "confidence_level": null,
+        "limits_hex": [
+          ["0x1p+0", "0x1.4p+2"]
+        ],
+        "violations": {
+          "beyond_limits": [7],
+          "violating_runs": [5, 6, 7]
+        }
+      }
+    },
+    {
+      "id": "missing_calibration",
+      "input": {
+        "data": [
+          [2],
+          [null],
+          [3]
+        ],
+        "newdata": [
+          [2]
+        ],
+        "run_length": 7
+      },
+      "warnings": ["The Geometric distribution is quite skewed, it is better to set conf at the required confidence level (0 < conf < 1) instead of as a multiplier of sigma."],
+      "expected": {
+        "statistics": [2, null, 3],
+        "new_statistics": [2],
+        "sizes": [1, 0, 1],
+        "new_sizes": [1],
+        "center": null,
+        "std_dev": null,
+        "nsigmas": 3,
+        "confidence_level": null,
+        "limits_hex": [
+          ["NA", "NA"]
+        ],
+        "violations": {
+          "beyond_limits": [null, null, null, null, null, null, null, null],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "invalid_geometric_probability",
+      "input": {
+        "data": [
+          [0],
+          [1],
+          [0]
+        ],
+        "confidence_level": 0.95,
+        "run_length": 7
+      },
+      "warnings": ["NaNs produced", "NaNs produced", "NaNs produced"],
+      "confidence_hex": "0x1.e666666666666p-1",
+      "expected": {
+        "statistics": [0, 1, 0],
+        "new_statistics": [],
+        "sizes": [1, 1, 1],
+        "new_sizes": [],
+        "center": 0.333333333333333,
+        "std_dev": null,
+        "nsigmas": null,
+        "confidence_level": 0.95,
+        "limits_hex": [
+          ["NaN", "NaN"]
+        ],
+        "violations": {
+          "beyond_limits": [null, null, null, null, null, null],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "bad_sizes_length",
+      "input": {
+        "data": [
+          [1],
+          [2],
+          [3]
+        ],
+        "sizes": [1, 2],
+        "run_length": 7
+      },
+      "warnings": [],
+      "error": "sizes length doesn't match with data"
+    },
+    {
+      "id": "bad_newsizes_length",
+      "input": {
+        "data": [
+          [1],
+          [2]
+        ],
+        "newdata": [
+          [1],
+          [4]
+        ],
+        "newsizes": [1, 2, 3],
+        "run_length": 7
+      },
+      "warnings": [],
+      "error": "newsizes length doesn't match with newdata"
+    },
+    {
+      "id": "invalid_conf",
+      "input": {
+        "data": [
+          [1],
+          [2]
+        ],
+        "confidence_level": 0,
+        "run_length": 7
+      },
+      "warnings": [],
+      "confidence_hex": "0x0p+0",
+      "error": "invalid conf argument. See help."
+    }
+  ]
+}

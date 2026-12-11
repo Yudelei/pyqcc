@@ -1,0 +1,39 @@
+[project]
+name = "pyqcc"
+version = "0.6.3"
+description = "Native Python statistical process control aligned with R qcc."
+readme = "README.md"
+license = "GPL-2.0-or-later"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "scipy>=1.18.1",
+]
+
+[project.optional-dependencies]
+plot = [
+    "matplotlib>=3.11.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.14,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+source-include = [
+    ".python-version",
+    "uv.lock",
+    "examples/*.py",
+    "scripts/*.R",
+    "scripts/*.py",
+    "tests/*.py",
+    "tests/fixtures/*.json",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

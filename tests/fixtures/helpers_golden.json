@@ -1,0 +1,2235 @@
+{
+  "reference": {
+    "qcc_version": "2.7"
+  },
+  "cases": [
+    {
+      "id": "stats.xbar/infer",
+      "fun": "stats.xbar",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ]
+      },
+      "expected": {
+        "statistics": [2, 5.5, 5.66666666666667],
+        "center": [4.25]
+      }
+    },
+    {
+      "id": "stats.xbar/scalar_size",
+      "fun": "stats.xbar",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ],
+        "sizes": 3
+      },
+      "expected": {
+        "statistics": [2, 5.5, 5.66666666666667],
+        "center": [13.1666666666667]
+      }
+    },
+    {
+      "id": "stats.xbar/variable_size",
+      "fun": "stats.xbar",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ],
+        "sizes": [8, 2, 4]
+      },
+      "expected": {
+        "statistics": [2, 5.5, 5.66666666666667],
+        "center": [3.54761904761905]
+      }
+    },
+    {
+      "id": "stats.xbar/column_summaries",
+      "fun": "stats.xbar",
+      "input": {
+        "data": [
+          [0.3],
+          [2],
+          [0.6]
+        ],
+        "sizes": [5, 2, 3]
+      },
+      "expected": {
+        "statistics": [0.3, 2, 0.6],
+        "center": [0.73]
+      }
+    },
+    {
+      "id": "sd.xbar/default",
+      "fun": "sd.xbar",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ]
+      },
+      "expected": {
+        "std_dev": [2.4616380339571]
+      }
+    },
+    {
+      "id": "sd.xbar/weighted",
+      "fun": "sd.xbar",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ],
+        "std_dev": "MVLUE-R"
+      },
+      "expected": {
+        "std_dev": [2.42033379930718]
+      }
+    },
+    {
+      "id": "sd.xbar/supplied_scalar",
+      "fun": "sd.xbar",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ],
+        "std_dev": 1.25
+      },
+      "expected": {
+        "std_dev": [1.25]
+      }
+    },
+    {
+      "id": "sd.xbar/singleton_error",
+      "fun": "sd.xbar",
+      "input": {
+        "data": [
+          [0.3],
+          [2],
+          [0.6]
+        ]
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "stats.R/infer",
+      "fun": "stats.R",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ]
+      },
+      "expected": {
+        "statistics": [2, 3, 6],
+        "center": [3.75]
+      }
+    },
+    {
+      "id": "stats.R/scalar_size",
+      "fun": "stats.R",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ],
+        "sizes": 3
+      },
+      "expected": {
+        "statistics": [2, 3, 6],
+        "center": [3.66666666666667]
+      }
+    },
+    {
+      "id": "stats.R/variable_size",
+      "fun": "stats.R",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ],
+        "sizes": [8, 2, 4]
+      },
+      "expected": {
+        "statistics": [2, 3, 6],
+        "center": [3.28571428571429]
+      }
+    },
+    {
+      "id": "stats.R/column_summaries",
+      "fun": "stats.R",
+      "input": {
+        "data": [
+          [0.3],
+          [2],
+          [0.6]
+        ],
+        "sizes": [5, 2, 3]
+      },
+      "expected": {
+        "statistics": [0.3, 2, 0.6],
+        "center": [0.73]
+      }
+    },
+    {
+      "id": "sd.R/default",
+      "fun": "sd.R",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ]
+      },
+      "expected": {
+        "std_dev": [2.4616380339571]
+      }
+    },
+    {
+      "id": "sd.R/weighted",
+      "fun": "sd.R",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ],
+        "std_dev": "MVLUE-R"
+      },
+      "expected": {
+        "std_dev": [2.42033379930718]
+      }
+    },
+    {
+      "id": "sd.R/supplied_scalar",
+      "fun": "sd.R",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ],
+        "std_dev": 1.25
+      },
+      "expected": {
+        "std_dev": [1.25]
+      }
+    },
+    {
+      "id": "sd.R/singleton_error",
+      "fun": "sd.R",
+      "input": {
+        "data": [
+          [0.3],
+          [2],
+          [0.6]
+        ]
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "stats.S/infer",
+      "fun": "stats.S",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ]
+      },
+      "expected": {
+        "statistics": [1, 2.12132034355964, 3.05505046330389],
+        "center": [2.05097400962887]
+      }
+    },
+    {
+      "id": "stats.S/scalar_size",
+      "fun": "stats.S",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ],
+        "sizes": 3
+      },
+      "expected": {
+        "statistics": [1, 2.12132034355964, 3.05505046330389],
+        "center": [2.05879026895451]
+      }
+    },
+    {
+      "id": "stats.S/variable_size",
+      "fun": "stats.S",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ],
+        "sizes": [8, 2, 4]
+      },
+      "expected": {
+        "statistics": [1, 2.12132034355964, 3.05505046330389],
+        "center": [1.7473458957382]
+      }
+    },
+    {
+      "id": "stats.S/column_summaries",
+      "fun": "stats.S",
+      "input": {
+        "data": [
+          [0.3],
+          [2],
+          [0.6]
+        ],
+        "sizes": [5, 2, 3]
+      },
+      "expected": {
+        "statistics": [0.3, 2, 0.6],
+        "center": [0.73]
+      }
+    },
+    {
+      "id": "sd.S/default",
+      "fun": "sd.S",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ]
+      },
+      "expected": {
+        "std_dev": [2.41143841355713]
+      }
+    },
+    {
+      "id": "sd.S/weighted",
+      "fun": "sd.S",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ],
+        "std_dev": "MVLUE-SD"
+      },
+      "expected": {
+        "std_dev": [2.35944027416572]
+      }
+    },
+    {
+      "id": "sd.S/supplied_scalar",
+      "fun": "sd.S",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ],
+        "std_dev": 1.25
+      },
+      "expected": {
+        "std_dev": [1.25]
+      }
+    },
+    {
+      "id": "sd.S/singleton_error",
+      "fun": "sd.S",
+      "input": {
+        "data": [
+          [0.3],
+          [2],
+          [0.6]
+        ]
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "stats.xbar.one/matrix_order",
+      "fun": "stats.xbar.one",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ]
+      },
+      "expected": {
+        "statistics": [2, 4, 7, 1, 9, 5],
+        "center": [4.66666666666667]
+      }
+    },
+    {
+      "id": "stats.xbar.one/missing_observation",
+      "fun": "stats.xbar.one",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ]
+      },
+      "expected": {
+        "statistics": [1, 4, 3, 2, 7, 5, 3, null, 9],
+        "center": [null]
+      }
+    },
+    {
+      "id": "sd.xbar.one/default",
+      "fun": "sd.xbar.one",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ]
+      },
+      "expected": {
+        "std_dev": [4.07801418439716]
+      }
+    },
+    {
+      "id": "stats.g/matrix_order",
+      "fun": "stats.g",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ]
+      },
+      "expected": {
+        "statistics": [2, 4, 7, 1, 9, 5],
+        "center": [4.66666666666667]
+      }
+    },
+    {
+      "id": "stats.g/missing_observation",
+      "fun": "stats.g",
+      "input": {
+        "data": [
+          [1, 2, 3],
+          [4, 7, null],
+          [3, 5, 9]
+        ]
+      },
+      "expected": {
+        "statistics": [1, 4, 3, 2, 7, 5, 3, null, 9],
+        "center": [null]
+      }
+    },
+    {
+      "id": "sd.g/default",
+      "fun": "sd.g",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ]
+      },
+      "expected": {
+        "std_dev": [4.13655788199695]
+      }
+    },
+    {
+      "id": "sd.xbar.one/span_three",
+      "fun": "sd.xbar.one",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ],
+        "k": 3
+      },
+      "expected": {
+        "std_dev": [3.98700531600709]
+      }
+    },
+    {
+      "id": "sd.xbar.one/sample_sd",
+      "fun": "sd.xbar.one",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ],
+        "std_dev": "SD"
+      },
+      "expected": {
+        "std_dev": [3.16446307978423]
+      }
+    },
+    {
+      "id": "stats.p/scalar_size",
+      "fun": "stats.p",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": 12
+      },
+      "expected": {
+        "statistics": [0.166666666666667, 0, 0.416666666666667],
+        "center": [0.583333333333333]
+      }
+    },
+    {
+      "id": "stats.p/equal_sizes",
+      "fun": "stats.p",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [12, 12, 12]
+      },
+      "expected": {
+        "statistics": [0.166666666666667, 0, 0.416666666666667],
+        "center": [0.194444444444444]
+      }
+    },
+    {
+      "id": "stats.p/varying_sizes",
+      "fun": "stats.p",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [8, 3, 12]
+      },
+      "expected": {
+        "statistics": [0.25, 0, 0.416666666666667],
+        "center": [0.304347826086957]
+      }
+    },
+    {
+      "id": "stats.p/column_major",
+      "fun": "stats.p",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ],
+        "sizes": [10, 20]
+      },
+      "expected": {
+        "statistics": [0.2, 0.2, 0.7, 0.05, 0.9, 0.25],
+        "center": [0.933333333333333]
+      }
+    },
+    {
+      "id": "sd.p/scalar_size",
+      "fun": "sd.p",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": 12
+      },
+      "expected": {
+        "std_dev": [0.493006648591635]
+      }
+    },
+    {
+      "id": "sd.p/equal_sizes",
+      "fun": "sd.p",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [12, 12, 12]
+      },
+      "expected": {
+        "std_dev": [0.395772412465972]
+      }
+    },
+    {
+      "id": "sd.p/varying_sizes",
+      "fun": "sd.p",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [8, 3, 12]
+      },
+      "expected": {
+        "std_dev": [0.460130662793842]
+      }
+    },
+    {
+      "id": "sd.p/column_major",
+      "fun": "sd.p",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ],
+        "sizes": [10, 20]
+      },
+      "expected": {
+        "std_dev": [0.249443825784929]
+      }
+    },
+    {
+      "id": "stats.np/scalar_size",
+      "fun": "stats.np",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": 12
+      },
+      "expected": {
+        "statistics": [2, 0, 5],
+        "center": [7]
+      }
+    },
+    {
+      "id": "stats.np/equal_sizes",
+      "fun": "stats.np",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [12, 12, 12]
+      },
+      "expected": {
+        "statistics": [2, 0, 5],
+        "center": [2.33333333333333]
+      }
+    },
+    {
+      "id": "stats.np/varying_sizes",
+      "fun": "stats.np",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [8, 3, 12]
+      },
+      "expected": {
+        "statistics": [2, 0, 5],
+        "center": [2.43478260869565, 0.91304347826087, 3.65217391304348]
+      }
+    },
+    {
+      "id": "stats.np/column_major",
+      "fun": "stats.np",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ],
+        "sizes": [10, 20]
+      },
+      "expected": {
+        "statistics": [2, 4, 7, 1, 9, 5],
+        "center": [9.33333333333333, 18.6666666666667]
+      }
+    },
+    {
+      "id": "sd.np/scalar_size",
+      "fun": "sd.np",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": 12
+      },
+      "expected": {
+        "std_dev": [1.70782512765993]
+      }
+    },
+    {
+      "id": "sd.np/equal_sizes",
+      "fun": "sd.np",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [12, 12, 12]
+      },
+      "expected": {
+        "std_dev": [1.37099585325034]
+      }
+    },
+    {
+      "id": "sd.np/varying_sizes",
+      "fun": "sd.np",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [8, 3, 12]
+      },
+      "expected": {
+        "std_dev": [1.30144604757354, 0.796969686079277, 1.59393937215855]
+      }
+    },
+    {
+      "id": "sd.np/column_major",
+      "fun": "sd.np",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ],
+        "sizes": [10, 20]
+      },
+      "expected": {
+        "std_dev": [0.788810637746615, 1.11554670204543]
+      }
+    },
+    {
+      "id": "stats.c/scalar_size",
+      "fun": "stats.c",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": 12
+      },
+      "expected": {
+        "statistics": [2, 0, 5],
+        "center": [2.33333333333333]
+      }
+    },
+    {
+      "id": "stats.c/equal_sizes",
+      "fun": "stats.c",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [12, 12, 12]
+      },
+      "expected": {
+        "statistics": [2, 0, 5],
+        "center": [2.33333333333333]
+      }
+    },
+    {
+      "id": "stats.c/varying_sizes",
+      "fun": "stats.c",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [8, 3, 12]
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "stats.c/column_major",
+      "fun": "stats.c",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ],
+        "sizes": [10, 20]
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "sd.c/scalar_size",
+      "fun": "sd.c",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": 12
+      },
+      "expected": {
+        "std_dev": [1.52752523165195]
+      }
+    },
+    {
+      "id": "sd.c/equal_sizes",
+      "fun": "sd.c",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [12, 12, 12]
+      },
+      "expected": {
+        "std_dev": [1.52752523165195]
+      }
+    },
+    {
+      "id": "sd.c/varying_sizes",
+      "fun": "sd.c",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [8, 3, 12]
+      },
+      "expected": {
+        "std_dev": [1.52752523165195]
+      }
+    },
+    {
+      "id": "sd.c/column_major",
+      "fun": "sd.c",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ],
+        "sizes": [10, 20]
+      },
+      "expected": {
+        "std_dev": [2.16024689946929]
+      }
+    },
+    {
+      "id": "stats.u/scalar_size",
+      "fun": "stats.u",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": 12
+      },
+      "expected": {
+        "statistics": [0.166666666666667, 0, 0.416666666666667],
+        "center": [0.583333333333333]
+      }
+    },
+    {
+      "id": "stats.u/equal_sizes",
+      "fun": "stats.u",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [12, 12, 12]
+      },
+      "expected": {
+        "statistics": [0.166666666666667, 0, 0.416666666666667],
+        "center": [0.194444444444444]
+      }
+    },
+    {
+      "id": "stats.u/varying_sizes",
+      "fun": "stats.u",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [8, 3, 12]
+      },
+      "expected": {
+        "statistics": [0.25, 0, 0.416666666666667],
+        "center": [0.304347826086957]
+      }
+    },
+    {
+      "id": "stats.u/column_major",
+      "fun": "stats.u",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ],
+        "sizes": [10, 20]
+      },
+      "expected": {
+        "statistics": [0.2, 0.2, 0.7, 0.05, 0.9, 0.25],
+        "center": [0.933333333333333]
+      }
+    },
+    {
+      "id": "sd.u/scalar_size",
+      "fun": "sd.u",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": 12
+      },
+      "expected": {
+        "std_dev": [0.763762615825973]
+      }
+    },
+    {
+      "id": "sd.u/equal_sizes",
+      "fun": "sd.u",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [12, 12, 12]
+      },
+      "expected": {
+        "std_dev": [0.440958551844098]
+      }
+    },
+    {
+      "id": "sd.u/varying_sizes",
+      "fun": "sd.u",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [8, 3, 12]
+      },
+      "expected": {
+        "std_dev": [0.551677284367371]
+      }
+    },
+    {
+      "id": "sd.u/column_major",
+      "fun": "sd.u",
+      "input": {
+        "data": [
+          [2, 7, 9],
+          [4, 1, 5]
+        ],
+        "sizes": [10, 20]
+      },
+      "expected": {
+        "std_dev": [0.966091783079296]
+      }
+    },
+    {
+      "id": "stats.u/fractional_exposure",
+      "fun": "stats.u",
+      "input": {
+        "data": [2, 0, 5],
+        "sizes": [0.5, 2, 1.25]
+      },
+      "expected": {
+        "statistics": [4, 0, 4],
+        "center": [1.86666666666667]
+      }
+    },
+    {
+      "id": "sd.c/sizes_unused",
+      "fun": "sd.c",
+      "input": {
+        "data": [2, 0, 5]
+      },
+      "expected": {
+        "std_dev": [1.52752523165195]
+      }
+    },
+    {
+      "id": "limits.xbar/equal_3",
+      "fun": "limits.xbar",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [1.6266873708001],
+        "ucl": [3.7733126291999]
+      }
+    },
+    {
+      "id": "limits.xbar/variable_3",
+      "fun": "limits.xbar",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [1.6266873708001, 1.3143593539449, 1.79288526477785],
+        "ucl": [3.7733126291999, 4.0856406460551, 3.60711473522215]
+      }
+    },
+    {
+      "id": "limits.xbar/equal_0.95",
+      "fun": "limits.xbar",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [1.99878196753874],
+        "ucl": [3.40121803246127]
+      }
+    },
+    {
+      "id": "limits.xbar/variable_0.95",
+      "fun": "limits.xbar",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [1.99878196753874, 1.79473141273906, 2.107362596373],
+        "ucl": [3.40121803246127, 3.60526858726094, 3.292637403627]
+      }
+    },
+    {
+      "id": "limits.xbar/invalid_conf",
+      "fun": "limits.xbar",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": 3,
+        "conf": 0
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "limits.R/equal_3",
+      "fun": "limits.R",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0.6261948],
+        "ucl": [4.7738052]
+      }
+    },
+    {
+      "id": "limits.R/variable_3",
+      "fun": "limits.R",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0.6261948, 0.56791272, 0.70029408],
+        "ucl": [4.7738052, 4.83208728, 4.69970592]
+      }
+    },
+    {
+      "id": "limits.R/equal_0.95",
+      "fun": "limits.R",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [0.679737334441926],
+        "ucl": [3.35762132740124]
+      }
+    },
+    {
+      "id": "limits.R/variable_0.95",
+      "fun": "limits.R",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [0.679737334441926, 0.242456214800761, 1.00040023630292],
+        "ucl": [3.35762132740124, 2.94581421983887, 3.59489912239399]
+      }
+    },
+    {
+      "id": "limits.R/invalid_conf",
+      "fun": "limits.R",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": 3,
+        "conf": 0
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "limits.S/equal_3",
+      "fun": "limits.S",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [1.88108614544353],
+        "ucl": [3.51891385455647]
+      }
+    },
+    {
+      "id": "limits.S/variable_3",
+      "fun": "limits.S",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [1.88108614544353, 1.58819669957735, 2.02282764596654],
+        "ucl": [3.51891385455647, 3.81180330042265, 3.37717235403346]
+      }
+    },
+    {
+      "id": "limits.S/equal_0.95",
+      "fun": "limits.S",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [0.278400734794413],
+        "ucl": [1.33526247797968]
+      }
+    },
+    {
+      "id": "limits.S/variable_0.95",
+      "fun": "limits.S",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [0.278400734794413, 0.127292565022257, 0.363295177806874],
+        "ucl": [1.33526247797968, 1.53651646611187, 1.24147762865377]
+      }
+    },
+    {
+      "id": "limits.S/invalid_conf",
+      "fun": "limits.S",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": 3,
+        "conf": 0
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "limits.xbar.one/equal_3",
+      "fun": "limits.xbar.one",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0.3],
+        "ucl": [5.1]
+      }
+    },
+    {
+      "id": "limits.xbar.one/variable_3",
+      "fun": "limits.xbar.one",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0.3],
+        "ucl": [5.1]
+      }
+    },
+    {
+      "id": "limits.xbar.one/equal_0.95",
+      "fun": "limits.xbar.one",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [1.13202881236796],
+        "ucl": [4.26797118763204]
+      }
+    },
+    {
+      "id": "limits.xbar.one/variable_0.95",
+      "fun": "limits.xbar.one",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [1.13202881236796],
+        "ucl": [4.26797118763204]
+      }
+    },
+    {
+      "id": "limits.xbar.one/invalid_conf",
+      "fun": "limits.xbar.one",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": 3,
+        "conf": 0
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "limits.p/equal_3",
+      "fun": "limits.p",
+      "input": {
+        "center": 0.36,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0, 0, 0],
+        "ucl": [1, 1, 1]
+      }
+    },
+    {
+      "id": "limits.p/variable_3",
+      "fun": "limits.p",
+      "input": {
+        "center": 0.36,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0, 0, 0],
+        "ucl": [1, 1, 0.904268841133287]
+      }
+    },
+    {
+      "id": "limits.p/equal_0.95",
+      "fun": "limits.p",
+      "input": {
+        "center": 0.36,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 0.95
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "limits.p/variable_0.95",
+      "fun": "limits.p",
+      "input": {
+        "center": 0.36,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [-0, -0, 0],
+        "ucl": [0.8, 1, 0.714285714285714]
+      }
+    },
+    {
+      "id": "limits.p/invalid_conf",
+      "fun": "limits.p",
+      "input": {
+        "center": 0.36,
+        "std_dev": 0.8,
+        "sizes": 3,
+        "conf": 0
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "limits.np/equal_3",
+      "fun": "limits.np",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0],
+        "ucl": [5]
+      }
+    },
+    {
+      "id": "limits.np/variable_3",
+      "fun": "limits.np",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0, 0.163914312913521, 0],
+        "ucl": [5, 3, 6.57393487665596]
+      }
+    },
+    {
+      "id": "limits.np/equal_0.95",
+      "fun": "limits.np",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [1],
+        "ucl": [5]
+      }
+    },
+    {
+      "id": "limits.np/variable_0.95",
+      "fun": "limits.np",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [1, 0, 2],
+        "ucl": [5, 3, 7]
+      }
+    },
+    {
+      "id": "limits.np/invalid_conf",
+      "fun": "limits.np",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": 3,
+        "conf": 0
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "limits.c/equal_3",
+      "fun": "limits.c",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0],
+        "ucl": [7.6295030175465]
+      }
+    },
+    {
+      "id": "limits.c/variable_3",
+      "fun": "limits.c",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0],
+        "ucl": [7.6295030175465]
+      }
+    },
+    {
+      "id": "limits.c/equal_0.95",
+      "fun": "limits.c",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [-0],
+        "ucl": [6]
+      }
+    },
+    {
+      "id": "limits.c/variable_0.95",
+      "fun": "limits.c",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [-0],
+        "ucl": [6]
+      }
+    },
+    {
+      "id": "limits.c/invalid_conf",
+      "fun": "limits.c",
+      "input": {
+        "center": 2.7,
+        "std_dev": 0.8,
+        "sizes": 3,
+        "conf": 0
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "limits.u/equal_3",
+      "fun": "limits.u",
+      "input": {
+        "center": 0.8,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0],
+        "ucl": [2]
+      }
+    },
+    {
+      "id": "limits.u/variable_3",
+      "fun": "limits.u",
+      "input": {
+        "center": 0.8,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0, 0, 0],
+        "ucl": [2, 2.34919333848297, 1.81418510567422]
+      }
+    },
+    {
+      "id": "limits.u/equal_0.95",
+      "fun": "limits.u",
+      "input": {
+        "center": 0.8,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [0.2],
+        "ucl": [1.6]
+      }
+    },
+    {
+      "id": "limits.u/variable_0.95",
+      "fun": "limits.u",
+      "input": {
+        "center": 0.8,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [0.2, -0, 0.285714285714286],
+        "ucl": [1.6, 2, 1.57142857142857]
+      }
+    },
+    {
+      "id": "limits.u/invalid_conf",
+      "fun": "limits.u",
+      "input": {
+        "center": 0.8,
+        "std_dev": 0.8,
+        "sizes": 3,
+        "conf": 0
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "limits.g/equal_3",
+      "fun": "limits.g",
+      "input": {
+        "center": 4,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0],
+        "ucl": [14.3923048454133]
+      }
+    },
+    {
+      "id": "limits.g/variable_3",
+      "fun": "limits.g",
+      "input": {
+        "center": 4,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0],
+        "ucl": [14.3923048454133]
+      }
+    },
+    {
+      "id": "limits.g/equal_0.95",
+      "fun": "limits.g",
+      "input": {
+        "center": 4,
+        "std_dev": 0.8,
+        "sizes": [5, 5, 5],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [0],
+        "ucl": [12]
+      }
+    },
+    {
+      "id": "limits.g/variable_0.95",
+      "fun": "limits.g",
+      "input": {
+        "center": 4,
+        "std_dev": 0.8,
+        "sizes": [5, 3, 7],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [0],
+        "ucl": [12]
+      }
+    },
+    {
+      "id": "limits.g/invalid_conf",
+      "fun": "limits.g",
+      "input": {
+        "center": 4,
+        "std_dev": 0.8,
+        "sizes": 3,
+        "conf": 0
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "limits.xbar/vector_parameters",
+      "fun": "limits.xbar",
+      "input": {
+        "center": [1, 2, 3, 4],
+        "std_dev": [0.5, 0.7],
+        "sizes": [3, 4, 3],
+        "conf": 2
+      },
+      "expected": {
+        "lcl": [0.422649730810374, 1.3, 2.42264973081037, 3.42264973081037],
+        "ucl": [1.57735026918963, 2.7, 3.57735026918963, 4.57735026918963]
+      }
+    },
+    {
+      "id": "limits.xbar/vector_probability",
+      "fun": "limits.xbar",
+      "input": {
+        "center": [1, 2, 3, 4],
+        "std_dev": [0.5, 0.7],
+        "sizes": [3, 4, 3],
+        "conf": 0.9
+      },
+      "expected": {
+        "lcl": [0.525171657851018, 1.42430123056698, 2.52517165785102, 3.52517165785102],
+        "ucl": [1.47482834214898, 2.57569876943302, 3.47482834214898, 4.47482834214898]
+      }
+    },
+    {
+      "id": "limits.R/vector_parameters",
+      "fun": "limits.R",
+      "input": {
+        "center": [1, 2, 3, 4],
+        "std_dev": [0.5, 0.7],
+        "sizes": [3, 4, 3],
+        "conf": 2
+      },
+      "expected": {
+        "lcl": [0.1116303, 0.76826488, 2.1116303, 3.1116303],
+        "ucl": [1.8883697, 3.23173512, 3.8883697, 4.8883697]
+      }
+    },
+    {
+      "id": "limits.R/vector_probability",
+      "fun": "limits.R",
+      "input": {
+        "center": [1, 2, 3, 4],
+        "std_dev": [0.5, 0.7],
+        "sizes": [3, 4, 3],
+        "conf": 0.9
+      },
+      "expected": {
+        "lcl": [0.215701225810773, 0.531673235211054, 0.215701225810773],
+        "ucl": [1.6572465787765, 2.5432117072571, 1.6572465787765]
+      }
+    },
+    {
+      "id": "limits.S/vector_parameters",
+      "fun": "limits.S",
+      "input": {
+        "center": [1, 2, 3, 4],
+        "std_dev": [0.5, 0.7],
+        "sizes": [3, 4, 3],
+        "conf": 2
+      },
+      "expected": {
+        "lcl": [0.536748624823896, 1.45566524250906, 2.5367486248239, 3.5367486248239],
+        "ucl": [1.4632513751761, 2.54433475749094, 3.4632513751761, 4.4632513751761]
+      }
+    },
+    {
+      "id": "limits.S/vector_probability",
+      "fun": "limits.S",
+      "input": {
+        "center": [1, 2, 3, 4],
+        "std_dev": [0.5, 0.7],
+        "sizes": [3, 4, 3],
+        "conf": 0.9
+      },
+      "expected": {
+        "lcl": [0.113240114786623, 0.239725325944189, 0.113240114786623],
+        "ucl": [0.865409191301142, 1.12978119896333, 0.865409191301142]
+      }
+    },
+    {
+      "id": "limits.xbar.one/vector_parameters",
+      "fun": "limits.xbar.one",
+      "input": {
+        "center": [1, 2, 3, 4],
+        "std_dev": [0.5, 0.7],
+        "sizes": [3, 4, 3],
+        "conf": 2
+      },
+      "expected": {
+        "lcl": [0, 0.6, 2, 2.6],
+        "ucl": [2, 3.4, 4, 5.4]
+      }
+    },
+    {
+      "id": "limits.xbar.one/vector_probability",
+      "fun": "limits.xbar.one",
+      "input": {
+        "center": [1, 2, 3, 4],
+        "std_dev": [0.5, 0.7],
+        "sizes": [3, 4, 3],
+        "conf": 0.9
+      },
+      "expected": {
+        "lcl": [0.177573186524264, 0.84860246113397, 2.17757318652426, 2.84860246113397],
+        "ucl": [1.82242681347574, 3.15139753886603, 3.82242681347574, 5.15139753886603]
+      }
+    },
+    {
+      "id": "limits.R/empty_lookup",
+      "fun": "limits.R",
+      "input": {
+        "center": 1,
+        "std_dev": 1,
+        "sizes": 0,
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.R/skip_zero",
+      "fun": "limits.R",
+      "input": {
+        "center": 1,
+        "std_dev": 1,
+        "sizes": [3, 0, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0, 0],
+        "ucl": [3.6651091, 3.5922565]
+      }
+    },
+    {
+      "id": "limits.R/size_51_error",
+      "fun": "limits.R",
+      "input": {
+        "center": 1,
+        "std_dev": 1,
+        "sizes": 51,
+        "conf": 3
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "limits.np/vector_center_compact_quantile",
+      "fun": "limits.np",
+      "input": {
+        "center": [3, 1, 4],
+        "sizes": [8, 8],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [0],
+        "ucl": [5]
+      }
+    },
+    {
+      "id": "limits.p/vector_center_two_sizes",
+      "fun": "limits.p",
+      "input": {
+        "center": [0.2, 0.5, 0.7],
+        "sizes": [4, 8],
+        "conf": 2
+      },
+      "expected": {
+        "lcl": [0, 0.147233158524721, 0.201112348430141],
+        "ucl": [0.349443825784929, 1.70553368295056, 0.5]
+      }
+    },
+    {
+      "id": "limits.u/vector_center_two_sizes",
+      "fun": "limits.u",
+      "input": {
+        "center": [0.5, 1, 2],
+        "sizes": [0.5, 3],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [-0, 0, -0],
+        "ucl": [0.666666666666667, 14, 1]
+      }
+    },
+    {
+      "id": "limits.g/vector_center",
+      "fun": "limits.g",
+      "input": {
+        "center": [1, 2, 7],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [0, 0, 0],
+        "ucl": [0, 5, 23]
+      }
+    },
+    {
+      "id": "limits.xbar/real_sizes_0.95",
+      "fun": "limits.xbar",
+      "input": {
+        "center": 2,
+        "std_dev": 1,
+        "sizes": [0.8, 2.5, 4],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [-0.191306351441454, 0.760409935390877, 1.02001800772997],
+        "ucl": [4.19130635144145, 3.23959006460912, 2.97998199227003]
+      }
+    },
+    {
+      "id": "limits.xbar/na_sizes_0.95",
+      "fun": "limits.xbar",
+      "input": {
+        "center": 2,
+        "std_dev": 1,
+        "sizes": [2, null],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [0.614096175650323, null],
+        "ucl": [3.38590382434968, null]
+      }
+    },
+    {
+      "id": "limits.xbar/empty_sigma_0.95",
+      "fun": "limits.xbar",
+      "input": {
+        "center": 2,
+        "std_dev": [],
+        "sizes": 3,
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.xbar/real_sizes_3",
+      "fun": "limits.xbar",
+      "input": {
+        "center": 2,
+        "std_dev": 1,
+        "sizes": [0.8, 2.5, 4],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [-1.35410196624968, 0.102633403898972, 0.5],
+        "ucl": [5.35410196624968, 3.89736659610103, 3.5]
+      }
+    },
+    {
+      "id": "limits.xbar/na_sizes_3",
+      "fun": "limits.xbar",
+      "input": {
+        "center": 2,
+        "std_dev": 1,
+        "sizes": [2, null],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [-0.121320343559642, null],
+        "ucl": [4.12132034355964, null]
+      }
+    },
+    {
+      "id": "limits.xbar/empty_sigma_3",
+      "fun": "limits.xbar",
+      "input": {
+        "center": 2,
+        "std_dev": [],
+        "sizes": 3,
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.R/real_sizes_0.95",
+      "fun": "limits.R",
+      "input": {
+        "center": 2,
+        "std_dev": 1,
+        "sizes": [0.8, 2.5, 4],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [null, 0.158204175989848, 0.594642789181627],
+        "ucl": [null, 3.46852905569769, 3.98401472752529]
+      }
+    },
+    {
+      "id": "limits.R/na_sizes_0.95",
+      "fun": "limits.R",
+      "input": {
+        "center": 2,
+        "std_dev": 1,
+        "sizes": [2, null],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [0.0443185991916679, null],
+        "ucl": [3.16982213691939, null]
+      }
+    },
+    {
+      "id": "limits.R/empty_sigma_0.95",
+      "fun": "limits.R",
+      "input": {
+        "center": 2,
+        "std_dev": [],
+        "sizes": 3,
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.R/real_sizes_3",
+      "fun": "limits.R",
+      "input": {
+        "center": 2,
+        "std_dev": 1,
+        "sizes": [0.8, 2.5, 4],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0, 0],
+        "ucl": [4.5575099, 4.6394324]
+      }
+    },
+    {
+      "id": "limits.R/na_sizes_3",
+      "fun": "limits.R",
+      "input": {
+        "center": 2,
+        "std_dev": 1,
+        "sizes": [2, null],
+        "conf": 3
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "limits.R/empty_sigma_3",
+      "fun": "limits.R",
+      "input": {
+        "center": 2,
+        "std_dev": [],
+        "sizes": 3,
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.S/real_sizes_0.95",
+      "fun": "limits.S",
+      "input": {
+        "center": 2,
+        "std_dev": 1,
+        "sizes": [0.8, 2.5, 4],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [null, 0.0934987385405777, 0.268200971054604],
+        "ucl": [null, 2.04545153504609, 1.76525763978861]
+      }
+    },
+    {
+      "id": "limits.S/na_sizes_0.95",
+      "fun": "limits.S",
+      "input": {
+        "center": 2,
+        "std_dev": 1,
+        "sizes": [2, null],
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [0.0313379820214266, null],
+        "ucl": [2.24140272760494, null]
+      }
+    },
+    {
+      "id": "limits.S/empty_sigma_0.95",
+      "fun": "limits.S",
+      "input": {
+        "center": 2,
+        "std_dev": [],
+        "sizes": 3,
+        "conf": 0.95
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.S/real_sizes_3",
+      "fun": "limits.S",
+      "input": {
+        "center": 2,
+        "std_dev": 1,
+        "sizes": [0.8, 2.5, 4],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [null, 0.439653514657539, 0.833568376805128],
+        "ucl": [null, 3.56034648534246, 3.16643162319487]
+      }
+    },
+    {
+      "id": "limits.S/na_sizes_3",
+      "fun": "limits.S",
+      "input": {
+        "center": 2,
+        "std_dev": 1,
+        "sizes": [2, null],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0.191569175032739, null],
+        "ucl": [3.80843082496726, null]
+      }
+    },
+    {
+      "id": "limits.S/empty_sigma_3",
+      "fun": "limits.S",
+      "input": {
+        "center": 2,
+        "std_dev": [],
+        "sizes": 3,
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.R/exclude_table_positions",
+      "fun": "limits.R",
+      "input": {
+        "center": 2,
+        "std_dev": 1,
+        "sizes": [-1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, -17, -18, -19, -20, -21, -22, -23, -24, -25, -26, -27, -28, -29, -30, -31, -32, -33, -34, -35, -36, -37, -38, -39, -40, -41, -42, -43, -44, -45, -46, -47],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [0.0344150000000001, 0.0390403999999998, 0.0435482],
+        "ucl": [3.965585, 3.9609596, 3.9564518]
+      }
+    },
+    {
+      "id": "limits.xbar/empty_center_0.9",
+      "fun": "limits.xbar",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 0.9
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.xbar/empty_center_3",
+      "fun": "limits.xbar",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.R/empty_center_0.9",
+      "fun": "limits.R",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 0.9
+      },
+      "expected": {
+        "lcl": [0.088680775803257, 1.02994027489847],
+        "ucl": [2.77180764901919, 3.85765552685164]
+      }
+    },
+    {
+      "id": "limits.R/empty_center_3",
+      "fun": "limits.R",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.S/empty_center_0.9",
+      "fun": "limits.S",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 0.9
+      },
+      "expected": {
+        "lcl": [0.0627067779432138, 0.42152195120697],
+        "ucl": [1.95996398454005, 1.54010787258402]
+      }
+    },
+    {
+      "id": "limits.S/empty_center_3",
+      "fun": "limits.S",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.xbar.one/empty_center_0.9",
+      "fun": "limits.xbar.one",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 0.9
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.xbar.one/empty_center_3",
+      "fun": "limits.xbar.one",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.p/empty_center_0.9",
+      "fun": "limits.p",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 0.9
+      },
+      "expected": {
+        "lcl": [null, null],
+        "ucl": [null, null]
+      }
+    },
+    {
+      "id": "limits.p/empty_center_3",
+      "fun": "limits.p",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.np/empty_center_0.9",
+      "fun": "limits.np",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 0.9
+      },
+      "expected": {
+        "lcl": [null, null],
+        "ucl": [null, null]
+      }
+    },
+    {
+      "id": "limits.np/empty_center_3",
+      "fun": "limits.np",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.c/empty_center_0.9",
+      "fun": "limits.c",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 0.9
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.c/empty_center_3",
+      "fun": "limits.c",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.u/empty_center_0.9",
+      "fun": "limits.u",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 0.9
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.u/empty_center_3",
+      "fun": "limits.u",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.g/empty_center_0.9",
+      "fun": "limits.g",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 0.9
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    },
+    {
+      "id": "limits.g/empty_center_3",
+      "fun": "limits.g",
+      "input": {
+        "center": [],
+        "std_dev": 1,
+        "sizes": [2, 5],
+        "conf": 3
+      },
+      "expected": {
+        "lcl": [],
+        "ucl": []
+      }
+    }
+  ]
+}

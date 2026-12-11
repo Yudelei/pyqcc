@@ -1,0 +1,1914 @@
+{
+  "reference": {
+    "r_version": "4.6.2",
+    "r_platform": "x86_64-w64-mingw32",
+    "qcc_version": "2.7",
+    "index_base": 1
+  },
+  "cases": [
+    {
+      "id": "orangejuice_np_probability",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [12],
+          [15],
+          [8],
+          [10],
+          [4],
+          [7],
+          [16],
+          [9],
+          [14],
+          [10],
+          [5],
+          [6],
+          [17],
+          [12],
+          [22],
+          [8],
+          [10],
+          [5],
+          [13],
+          [11],
+          [20],
+          [18],
+          [24],
+          [15],
+          [9],
+          [12],
+          [7],
+          [13],
+          [9],
+          [6]
+        ],
+        "sizes": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50],
+        "newdata": [
+          [9],
+          [6],
+          [12],
+          [5],
+          [6],
+          [4],
+          [6],
+          [3],
+          [7],
+          [6],
+          [2],
+          [4],
+          [3],
+          [6],
+          [5],
+          [4],
+          [8],
+          [5],
+          [6],
+          [7],
+          [5],
+          [6],
+          [3],
+          [5]
+        ],
+        "newsizes": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50],
+        "confidence_level": 0.9
+      },
+      "confidence_hex": "0x1.ccccccccccccdp-1",
+      "expected": {
+        "statistics": [12, 15, 8, 10, 4, 7, 16, 9, 14, 10, 5, 6, 17, 12, 22, 8, 10, 5, 13, 11, 20, 18, 24, 15, 9, 12, 7, 13, 9, 6],
+        "new_statistics": [9, 6, 12, 5, 6, 4, 6, 3, 7, 6, 2, 4, 3, 6, 5, 4, 8, 5, 6, 7, 5, 6, 3, 5],
+        "sizes": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50],
+        "new_sizes": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50],
+        "center": 11.5666666666667,
+        "std_dev": 2.98176308769009,
+        "limits": [
+          [7, 17]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.9,
+        "violations": {
+          "beyond_limits": [15, 21, 22, 23, 5, 11, 12, 18, 30, 32, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45, 46, 48, 49, 51, 52, 53, 54],
+          "violating_runs": [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54]
+        }
+      }
+    },
+    {
+      "id": "orangejuice_p_clipped",
+      "chart_type": "p",
+      "input": {
+        "data": [
+          [12],
+          [15],
+          [8],
+          [10],
+          [4],
+          [7],
+          [16],
+          [9],
+          [14],
+          [10],
+          [5],
+          [6],
+          [17],
+          [12],
+          [22],
+          [8],
+          [10],
+          [5],
+          [13],
+          [11],
+          [20],
+          [18],
+          [24],
+          [15],
+          [9],
+          [12],
+          [7],
+          [13],
+          [9],
+          [6]
+        ],
+        "sizes": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50],
+        "newdata": [
+          [9],
+          [6],
+          [12],
+          [5],
+          [6],
+          [4],
+          [6],
+          [3],
+          [7],
+          [6],
+          [2],
+          [4],
+          [3],
+          [6],
+          [5],
+          [4],
+          [8],
+          [5],
+          [6],
+          [7],
+          [5],
+          [6],
+          [3],
+          [5]
+        ],
+        "newsizes": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50],
+        "nsigmas": 9
+      },
+      "expected": {
+        "statistics": [0.24, 0.3, 0.16, 0.2, 0.08, 0.14, 0.32, 0.18, 0.28, 0.2, 0.1, 0.12, 0.34, 0.24, 0.44, 0.16, 0.2, 0.1, 0.26, 0.22, 0.4, 0.36, 0.48, 0.3, 0.18, 0.24, 0.14, 0.26, 0.18, 0.12],
+        "new_statistics": [0.18, 0.12, 0.24, 0.1, 0.12, 0.08, 0.12, 0.06, 0.14, 0.12, 0.04, 0.08, 0.06, 0.12, 0.1, 0.08, 0.16, 0.1, 0.12, 0.14, 0.1, 0.12, 0.06, 0.1],
+        "sizes": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50],
+        "new_sizes": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50],
+        "center": 0.231333333333333,
+        "std_dev": 0.42168497983948,
+        "limits": [
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549],
+          [0, 0.768050689117549]
+        ],
+        "nsigmas": 9,
+        "confidence_level": null,
+        "violations": {
+          "beyond_limits": [],
+          "violating_runs": [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54]
+        }
+      }
+    },
+    {
+      "id": "circuit_probability",
+      "chart_type": "c",
+      "input": {
+        "data": [
+          [21],
+          [24],
+          [16],
+          [12],
+          [15],
+          [5],
+          [28],
+          [20],
+          [31],
+          [25],
+          [20],
+          [24],
+          [16],
+          [19],
+          [10],
+          [17],
+          [13],
+          [22],
+          [18],
+          [39],
+          [30],
+          [24],
+          [16],
+          [19],
+          [17],
+          [15]
+        ],
+        "newdata": [
+          [16],
+          [18],
+          [12],
+          [15],
+          [24],
+          [21],
+          [28],
+          [20],
+          [25],
+          [19],
+          [18],
+          [21],
+          [16],
+          [22],
+          [19],
+          [12],
+          [14],
+          [9],
+          [16],
+          [21]
+        ],
+        "nsigmas": 2,
+        "confidence_level": 0.95
+      },
+      "confidence_hex": "0x1.e666666666666p-1",
+      "expected": {
+        "statistics": [21, 24, 16, 12, 15, 5, 28, 20, 31, 25, 20, 24, 16, 19, 10, 17, 13, 22, 18, 39, 30, 24, 16, 19, 17, 15],
+        "new_statistics": [16, 18, 12, 15, 24, 21, 28, 20, 25, 19, 18, 21, 16, 22, 19, 12, 14, 9, 16, 21],
+        "sizes": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "new_sizes": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "center": 19.8461538461538,
+        "std_dev": 4.45490222632931,
+        "limits": [
+          [12, 29]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.95,
+        "violations": {
+          "beyond_limits": [9, 20, 21, 6, 15, 44],
+          "violating_runs": [29, 30]
+        }
+      }
+    },
+    {
+      "id": "pcmanufact_probability_monitoring",
+      "chart_type": "u",
+      "input": {
+        "data": [
+          [10],
+          [12],
+          [8],
+          [14],
+          [10],
+          [16],
+          [11],
+          [7],
+          [10],
+          [15],
+          [9],
+          [5]
+        ],
+        "sizes": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+        "newdata": [
+          [7],
+          [11],
+          [12],
+          [6],
+          [8],
+          [10],
+          [7],
+          [5]
+        ],
+        "newsizes": [5, 5, 5, 5, 5, 5, 5, 5],
+        "confidence_level": 0.95
+      },
+      "confidence_hex": "0x1.e666666666666p-1",
+      "expected": {
+        "statistics": [2, 2.4, 1.6, 2.8, 2, 3.2, 2.2, 1.4, 2, 3, 1.8, 1],
+        "new_statistics": [1.4, 2.2, 2.4, 1.2, 1.6, 2, 1.4, 1],
+        "sizes": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+        "new_sizes": [5, 5, 5, 5, 5, 5, 5, 5],
+        "center": 2.11666666666667,
+        "std_dev": 1.45487685618635,
+        "limits": [
+          [1, 3.4]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.95,
+        "violations": {
+          "beyond_limits": [],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "p_constant_probability_error",
+      "chart_type": "p",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": 10,
+        "confidence_level": 0.95
+      },
+      "confidence_hex": "0x1.e666666666666p-1",
+      "error": "dims [product 2] do not match the length of object [4]"
+    },
+    {
+      "id": "p_two_constant_groups_probability",
+      "chart_type": "p",
+      "input": {
+        "data": [
+          [0],
+          [6]
+        ],
+        "sizes": 10,
+        "confidence_level": 0.95
+      },
+      "confidence_hex": "0x1.e666666666666p-1",
+      "expected": {
+        "statistics": [0, 0.6],
+        "new_statistics": [],
+        "sizes": [10, 10],
+        "new_sizes": [],
+        "center": 0.3,
+        "std_dev": 0.458257569495584,
+        "limits": [
+          [0, 0.6]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.95,
+        "violations": {
+          "beyond_limits": [],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_recycled_center",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": [5, 12, 7, 10],
+        "newdata": [
+          [1],
+          [9],
+          [0]
+        ],
+        "newsizes": [8, 12, 5],
+        "run_length": 2
+      },
+      "warnings": ["longer object length is not a multiple of shorter object length", "longer object length is not a multiple of shorter object length", "longer object length is not a multiple of shorter object length", "longer object length is not a multiple of shorter object length"],
+      "expected": {
+        "statistics": [0, 2, 4, 8],
+        "new_statistics": [1, 9, 0],
+        "sizes": [5, 12, 7, 10],
+        "new_sizes": [8, 12, 5],
+        "center": [2.05882352941176, 4.94117647058824, 2.88235294117647, 4.11764705882353],
+        "std_dev": [1.10048746669822, 1.70486785249288, 1.30211433065757, 1.55632430062623],
+        "limits": [
+          [0, 5],
+          [0, 10.0584964398514],
+          [0, 6.79077062691943],
+          [0, 8.78909969405204],
+          [0, 6.23709778782836],
+          [0, 10.0584964398514],
+          [0, 5]
+        ],
+        "nsigmas": 3,
+        "confidence_level": null,
+        "violations": {
+          "beyond_limits": [],
+          "violating_runs": [4, 2]
+        }
+      }
+    },
+    {
+      "id": "np_recycled_center_probability",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": [5, 12, 7, 10],
+        "newdata": [
+          [1],
+          [9],
+          [0]
+        ],
+        "newsizes": [8, 12, 5],
+        "confidence_level": 0.9
+      },
+      "confidence_hex": "0x1.ccccccccccccdp-1",
+      "warnings": ["longer object length is not a multiple of shorter object length", "longer object length is not a multiple of shorter object length"],
+      "expected": {
+        "statistics": [0, 2, 4, 8],
+        "new_statistics": [1, 9, 0],
+        "sizes": [5, 12, 7, 10],
+        "new_sizes": [8, 12, 5],
+        "center": [2.05882352941176, 4.94117647058824, 2.88235294117647, 4.11764705882353],
+        "std_dev": [1.10048746669822, 1.70486785249288, 1.30211433065757, 1.55632430062623],
+        "limits": [
+          [0, 4],
+          [2, 8],
+          [1, 5],
+          [2, 7],
+          [1, 6],
+          [2, 8],
+          [0, 4]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.9,
+        "violations": {
+          "beyond_limits": [4, 6],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_constant_calibration_variable_monitoring",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": 10,
+        "newdata": [
+          [0],
+          [2],
+          [11]
+        ],
+        "newsizes": [4, 6, 12],
+        "nsigmas": 1.5
+      },
+      "expected": {
+        "statistics": [0, 2, 4, 8],
+        "new_statistics": [0, 2, 11],
+        "sizes": [10, 10, 10, 10],
+        "new_sizes": [4, 6, 12],
+        "center": 3.5,
+        "std_dev": 1.50831031289984,
+        "limits": [
+          [1.14018009161716, 5.85981990838284],
+          [1.14018009161716, 5.85981990838284],
+          [1.14018009161716, 5.85981990838284],
+          [1.14018009161716, 5.85981990838284],
+          [2.00751884434007, 4],
+          [1.67209135895691, 5.32790864104309],
+          [0.914946809057887, 6.08505319094211]
+        ],
+        "nsigmas": 1.5,
+        "confidence_level": null,
+        "violations": {
+          "beyond_limits": [4, 7, 1, 5],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_vector_specified",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": [5, 12, 7, 10],
+        "center": [1, 3, 2, 4],
+        "std_dev": [3, 9, 8, 7],
+        "confidence_level": 0.95
+      },
+      "confidence_hex": "0x1.e666666666666p-1",
+      "center_hex": ["0x1p+0", "0x1.8p+1", "0x1p+1", "0x1p+2"],
+      "expected": {
+        "statistics": [0, 2, 4, 8],
+        "new_statistics": [],
+        "sizes": [5, 12, 7, 10],
+        "new_sizes": [],
+        "center": [1, 3, 2, 4],
+        "std_dev": [3, 9, 8, 7],
+        "limits": [
+          [-0, 4],
+          [1, 7],
+          [-0, 4],
+          [0, 6]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.95,
+        "violations": {
+          "beyond_limits": [4],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "p_degenerate_zero",
+      "chart_type": "p",
+      "input": {
+        "data": [
+          [0],
+          [0],
+          [0],
+          [0]
+        ],
+        "sizes": [5, 12, 7, 10],
+        "newdata": [
+          [1]
+        ],
+        "newsizes": 3,
+        "confidence_level": 0.99
+      },
+      "confidence_hex": "0x1.fae147ae147aep-1",
+      "expected": {
+        "statistics": [0, 0, 0, 0],
+        "new_statistics": [0.333333333333333],
+        "sizes": [5, 12, 7, 10],
+        "new_sizes": [3],
+        "center": 0,
+        "std_dev": 0,
+        "limits": [
+          [0, 0],
+          [0, 0],
+          [0, 0],
+          [0, 0],
+          [0, 0]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.99,
+        "violations": {
+          "beyond_limits": [5],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "p_degenerate_one",
+      "chart_type": "p",
+      "input": {
+        "data": [
+          [5],
+          [12],
+          [7],
+          [10]
+        ],
+        "sizes": [5, 12, 7, 10],
+        "newdata": [
+          [1]
+        ],
+        "newsizes": 3,
+        "confidence_level": 0.8
+      },
+      "confidence_hex": "0x1.999999999999ap-1",
+      "expected": {
+        "statistics": [1, 1, 1, 1],
+        "new_statistics": [0.333333333333333],
+        "sizes": [5, 12, 7, 10],
+        "new_sizes": [3],
+        "center": 1,
+        "std_dev": 0,
+        "limits": [
+          [1, 1],
+          [1, 1],
+          [1, 1],
+          [1, 1],
+          [1, 1]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.8,
+        "violations": {
+          "beyond_limits": [5],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_bernoulli_ties",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [0],
+          [1],
+          [0],
+          [1]
+        ],
+        "sizes": 1,
+        "center": 0.75,
+        "confidence_level": 0.5
+      },
+      "confidence_hex": "0x1p-1",
+      "center_hex": "0x1.8p-1",
+      "expected": {
+        "statistics": [0, 1, 0, 1],
+        "new_statistics": [],
+        "sizes": [1, 1, 1, 1],
+        "new_sizes": [],
+        "center": 0.75,
+        "std_dev": 0.5,
+        "limits": [
+          [0, 1]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.5,
+        "violations": {
+          "beyond_limits": [],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_near_one_confidence",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [50],
+          [45],
+          [55],
+          [50]
+        ],
+        "sizes": 100,
+        "confidence_level": 1
+      },
+      "confidence_hex": "0x1.fffffffffffffp-1",
+      "expected": {
+        "statistics": [50, 45, 55, 50],
+        "new_statistics": [],
+        "sizes": [100, 100, 100, 100],
+        "new_sizes": [],
+        "center": 50,
+        "std_dev": 5,
+        "limits": [
+          [11, 89]
+        ],
+        "nsigmas": null,
+        "confidence_level": 1,
+        "violations": {
+          "beyond_limits": [],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "c_distinct_constant_exposures_each_phase",
+      "chart_type": "c",
+      "input": {
+        "data": [
+          [3],
+          [0],
+          [1]
+        ],
+        "sizes": 8,
+        "newdata": [
+          [1],
+          [7]
+        ],
+        "newsizes": 2,
+        "std_dev": 100,
+        "center": 1.5
+      },
+      "center_hex": "0x1.8p+0",
+      "expected": {
+        "statistics": [3, 0, 1],
+        "new_statistics": [1, 7],
+        "sizes": [8, 8, 8],
+        "new_sizes": [2, 2],
+        "center": 1.5,
+        "std_dev": 100,
+        "limits": [
+          [0, 5.17423461417477]
+        ],
+        "nsigmas": 3,
+        "confidence_level": null,
+        "violations": {
+          "beyond_limits": [5],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "c_degenerate_zero",
+      "chart_type": "c",
+      "input": {
+        "data": [
+          [0],
+          [0]
+        ],
+        "newdata": [
+          [0],
+          [1]
+        ],
+        "confidence_level": 0.99
+      },
+      "confidence_hex": "0x1.fae147ae147aep-1",
+      "expected": {
+        "statistics": [0, 0],
+        "new_statistics": [0, 1],
+        "sizes": [1, 1],
+        "new_sizes": [1, 1],
+        "center": 0,
+        "std_dev": 0,
+        "limits": [
+          [0, 0]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.99,
+        "violations": {
+          "beyond_limits": [4],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "u_fractional_exposure",
+      "chart_type": "u",
+      "input": {
+        "data": [
+          [1],
+          [2],
+          [7]
+        ],
+        "sizes": [0.5, 1.25, 3],
+        "newdata": [
+          [0],
+          [5]
+        ],
+        "newsizes": [1.25, 1.5],
+        "confidence_level": 0.95
+      },
+      "confidence_hex": "0x1.e666666666666p-1",
+      "expected": {
+        "statistics": [2, 1.6, 2.33333333333333],
+        "new_statistics": [0, 3.33333333333333],
+        "sizes": [0.5, 1.25, 3],
+        "new_sizes": [1.25, 1.5],
+        "center": 2.10526315789474,
+        "std_dev": 1.45095250022002,
+        "limits": [
+          [-0, 6],
+          [-0, 4.8],
+          [0.666666666666667, 4],
+          [-0, 4.8],
+          [0, 4.66666666666667]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.95,
+        "violations": {
+          "beyond_limits": [],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "p_zero_exposure",
+      "chart_type": "p",
+      "input": {
+        "data": [
+          [0],
+          [1],
+          [2]
+        ],
+        "sizes": [0, 4, 6]
+      },
+      "expected": {
+        "statistics": [null, 0.25, 0.333333333333333],
+        "new_statistics": [],
+        "sizes": [0, 4, 6],
+        "new_sizes": [],
+        "center": 0.3,
+        "std_dev": 0.458257569495584,
+        "limits": [
+          [null, null],
+          [null, null],
+          [null, null]
+        ],
+        "nsigmas": 3,
+        "confidence_level": null,
+        "violations": {
+          "beyond_limits": [null, null, null, null, null, null],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "u_missing_monitor",
+      "chart_type": "u",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": [5, 12, 7, 10],
+        "newdata": [
+          [null],
+          [2]
+        ],
+        "newsizes": 5
+      },
+      "expected": {
+        "statistics": [0, 0.166666666666667, 0.571428571428571, 0.8],
+        "new_statistics": [null, 0.4],
+        "sizes": [5, 12, 7, 10],
+        "new_sizes": [5, 5],
+        "center": 0.411764705882353,
+        "std_dev": 0.641688947919748,
+        "limits": [
+          [0, 1.27268077065768],
+          [0, 0.967483636108564],
+          [0, 1.13937158099135],
+          [0, 1.02052429331742],
+          [0, 1.27268077065768],
+          [0, 1.27268077065768]
+        ],
+        "nsigmas": 3,
+        "confidence_level": null,
+        "violations": {
+          "beyond_limits": [null, null],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_all_column_major",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [1, 0],
+          [3, 4]
+        ],
+        "sizes": [10, 20],
+        "newdata": [
+          [4, 3],
+          [1, 2]
+        ],
+        "newsizes": [5, 11]
+      },
+      "expected": {
+        "statistics": [1, 3, 0, 4],
+        "new_statistics": [4, 1, 3, 2],
+        "sizes": [10, 20],
+        "new_sizes": [5, 11],
+        "center": [2.66666666666667, 5.33333333333333],
+        "std_dev": [1.3984117975602, 1.97765292989218],
+        "limits": [
+          [0, 7.28928443599633],
+          [0, 11.8707020763862],
+          [0, 5],
+          [0.485090915151818, 10.1815757515148]
+        ],
+        "nsigmas": 3,
+        "confidence_level": null,
+        "violations": {
+          "beyond_limits": [],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "u_fixed_bounds",
+      "chart_type": "u",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": [5, 12, 7, 10],
+        "center": 0.5,
+        "std_dev": 4,
+        "newdata": [
+          [3],
+          [0]
+        ],
+        "newsizes": [3, 4],
+        "limits": [0.1, 0.9],
+        "run_length": 2
+      },
+      "center_hex": "0x1p-1",
+      "warnings": ["'std.dev' is not used when limits is given"],
+      "expected": {
+        "statistics": [0, 0.166666666666667, 0.571428571428571, 0.8],
+        "new_statistics": [1, 0],
+        "sizes": [5, 12, 7, 10],
+        "new_sizes": [3, 4],
+        "center": 0.5,
+        "std_dev": 4,
+        "limits": [
+          [0.1, 0.9]
+        ],
+        "nsigmas": 3,
+        "confidence_level": null,
+        "violations": {
+          "beyond_limits": [5, 1, 6],
+          "violating_runs": [4, 5, 2]
+        }
+      }
+    },
+    {
+      "id": "c_invalid_calibration",
+      "chart_type": "c",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": [5, 12, 7, 10]
+      },
+      "error": "all sizes must be be equal for a c chart"
+    },
+    {
+      "id": "c_invalid_monitor",
+      "chart_type": "c",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": 4,
+        "newdata": [
+          [0],
+          [7]
+        ],
+        "newsizes": [5, 6]
+      },
+      "error": "all sizes must be be equal for a c chart"
+    },
+    {
+      "id": "p_missing_sizes",
+      "chart_type": "p",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ]
+      },
+      "error": "sample 'sizes' must be given for a p Chart"
+    },
+    {
+      "id": "np_missing_newsizes",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": [5, 12, 7, 10],
+        "newdata": [
+          [2],
+          [4]
+        ]
+      },
+      "error": "sample sizes must be given for a np Chart"
+    },
+    {
+      "id": "u_mismatched_sizes",
+      "chart_type": "u",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": [5, 12, 7]
+      },
+      "error": "sizes length doesn't match with data"
+    },
+    {
+      "id": "p_mismatched_newsizes",
+      "chart_type": "p",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": [5, 12, 7, 10],
+        "newdata": [
+          [2]
+        ],
+        "newsizes": [1, 2]
+      },
+      "error": "newsizes length doesn't match with newdata"
+    },
+    {
+      "id": "p_known_sigma",
+      "chart_type": "p",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": [5, 12, 7, 10],
+        "center": 0.7,
+        "std_dev": 99,
+        "nsigmas": 4
+      },
+      "center_hex": "0x1.6666666666666p-1",
+      "expected": {
+        "statistics": [0, 0.166666666666667, 0.571428571428571, 0.8],
+        "new_statistics": [],
+        "sizes": [5, 12, 7, 10],
+        "new_sizes": [],
+        "center": 0.7,
+        "std_dev": 99,
+        "limits": [
+          [0, 1],
+          [0.170849737787082, 1],
+          [0.00717967697244897, 1],
+          [0.120344930152422, 1]
+        ],
+        "nsigmas": 4,
+        "confidence_level": null,
+        "violations": {
+          "beyond_limits": [2],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_known_sigma",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": [5, 12, 7, 10],
+        "center": 3,
+        "std_dev": 99,
+        "nsigmas": 4
+      },
+      "center_hex": "0x1.8p+1",
+      "expected": {
+        "statistics": [0, 2, 4, 8],
+        "new_statistics": [],
+        "sizes": [5, 12, 7, 10],
+        "new_sizes": [],
+        "center": 3,
+        "std_dev": 99,
+        "limits": [
+          [0, 5],
+          [0, 9.77264907626286],
+          [0, 7],
+          [0, 9.18255445522615]
+        ],
+        "nsigmas": 4,
+        "confidence_level": null,
+        "violations": {
+          "beyond_limits": [],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "c_known_sigma",
+      "chart_type": "c",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": [10, 10, 10, 10],
+        "center": 3,
+        "std_dev": 99,
+        "nsigmas": 4
+      },
+      "center_hex": "0x1.8p+1",
+      "expected": {
+        "statistics": [0, 2, 4, 8],
+        "new_statistics": [],
+        "sizes": [10, 10, 10, 10],
+        "new_sizes": [],
+        "center": 3,
+        "std_dev": 99,
+        "limits": [
+          [0, 9.92820323027551]
+        ],
+        "nsigmas": 4,
+        "confidence_level": null,
+        "violations": {
+          "beyond_limits": [],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "u_known_sigma",
+      "chart_type": "u",
+      "input": {
+        "data": [
+          [0],
+          [2],
+          [4],
+          [8]
+        ],
+        "sizes": [5, 12, 7, 10],
+        "center": 0.7,
+        "std_dev": 99,
+        "nsigmas": 4
+      },
+      "center_hex": "0x1.6666666666666p-1",
+      "expected": {
+        "statistics": [0, 0.166666666666667, 0.571428571428571, 0.8],
+        "new_statistics": [],
+        "sizes": [5, 12, 7, 10],
+        "new_sizes": [],
+        "center": 0.7,
+        "std_dev": 99,
+        "limits": [
+          [0, 2.19666295470958],
+          [0, 1.6660917830793],
+          [0, 1.96491106406735],
+          [0, 1.75830052442584]
+        ],
+        "nsigmas": 4,
+        "confidence_level": null,
+        "violations": {
+          "beyond_limits": [],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_equal_sizes_vector_center_3",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [2],
+          [3],
+          [2]
+        ],
+        "sizes": 10,
+        "center": [1, 9, 6],
+        "newdata": [
+          [1]
+        ],
+        "newsizes": 10,
+        "confidence_level": 3
+      },
+      "confidence_hex": "0x1.8p+1",
+      "center_hex": ["0x1p+0", "0x1.2p+3", "0x1.8p+2"],
+      "warnings": ["longer object length is not a multiple of shorter object length", "longer object length is not a multiple of shorter object length", "longer object length is not a multiple of shorter object length"],
+      "expected": {
+        "statistics": [2, 3, 2],
+        "new_statistics": [1],
+        "sizes": [10, 10, 10],
+        "new_sizes": [10],
+        "center": [1, 9, 6],
+        "std_dev": 1.33749350984926,
+        "limits": [
+          [0, 5.73286382647969],
+          [4.26713617352031, 10],
+          [1.26713617352031, 10]
+        ],
+        "nsigmas": 3,
+        "confidence_level": null,
+        "violations": {
+          "beyond_limits": [2],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_equal_sizes_vector_center_0.95",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [2],
+          [3],
+          [2]
+        ],
+        "sizes": 10,
+        "center": [1, 9, 6],
+        "newdata": [
+          [1]
+        ],
+        "newsizes": 10,
+        "confidence_level": 0.95
+      },
+      "confidence_hex": "0x1.e666666666666p-1",
+      "center_hex": ["0x1p+0", "0x1.2p+3", "0x1.8p+2"],
+      "warnings": ["longer object length is not a multiple of shorter object length"],
+      "expected": {
+        "statistics": [2, 3, 2],
+        "new_statistics": [1],
+        "sizes": [10, 10, 10],
+        "new_sizes": [10],
+        "center": [1, 9, 6],
+        "std_dev": 1.33749350984926,
+        "limits": [
+          [2, 8]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.95,
+        "violations": {
+          "beyond_limits": [4],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_lower_jump",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [7],
+          [8]
+        ],
+        "sizes": 15,
+        "confidence_level": 0.88153076171875,
+        "newdata": [
+          [4],
+          [3],
+          [10],
+          [11]
+        ],
+        "newsizes": 15
+      },
+      "confidence_hex": "0x1.c358p-1",
+      "expected": {
+        "statistics": [7, 8],
+        "new_statistics": [4, 3, 10, 11],
+        "sizes": [15, 15],
+        "new_sizes": [15, 15, 15, 15],
+        "center": 7.5,
+        "std_dev": 1.93649167310371,
+        "limits": [
+          [4, 10]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.88153076171875,
+        "violations": {
+          "beyond_limits": [6, 4],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_upper_jump",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [14],
+          [16]
+        ],
+        "sizes": 30,
+        "confidence_level": 0.994777120649815,
+        "newdata": [
+          [7],
+          [6],
+          [22],
+          [23]
+        ],
+        "newsizes": 30
+      },
+      "confidence_hex": "0x1.fd536d4p-1",
+      "expected": {
+        "statistics": [14, 16],
+        "new_statistics": [7, 6, 22, 23],
+        "sizes": [30, 30],
+        "new_sizes": [30, 30, 30, 30],
+        "center": 15,
+        "std_dev": 2.73861278752583,
+        "limits": [
+          [7, 22]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.994777120649815,
+        "violations": {
+          "beyond_limits": [6, 4],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_toms_beta_reduction",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [29],
+          [30],
+          [31]
+        ],
+        "sizes": 52,
+        "center": 29.5077323289588,
+        "confidence_level": 0.21395222875255
+      },
+      "confidence_hex": "0x1.b62c960b3026cp-3",
+      "center_hex": "0x1.d81fabef4p+4",
+      "expected": {
+        "statistics": [29, 30, 31],
+        "new_statistics": [],
+        "sizes": [52, 52, 52],
+        "new_sizes": [],
+        "center": 29.5077323289588,
+        "std_dev": 3.56262651597213,
+        "limits": [
+          [29, 30]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.21395222875255,
+        "violations": {
+          "beyond_limits": [3],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_toms_beta_scaling",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [11],
+          [12],
+          [13]
+        ],
+        "sizes": 31,
+        "center": 6.3782348560635,
+        "confidence_level": 0.968279297090884
+      },
+      "confidence_hex": "0x1.efc24dd4cc65cp-1",
+      "center_hex": "0x1.9834fff84p+2",
+      "expected": {
+        "statistics": [11, 12, 13],
+        "new_statistics": [],
+        "sizes": [31, 31, 31],
+        "new_sizes": [],
+        "center": 6.3782348560635,
+        "std_dev": 2.7119805879979,
+        "limits": [
+          [2, 12]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.968279297090884,
+        "violations": {
+          "beyond_limits": [3],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_toms_beta_asymptotic_lower",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [21393],
+          [21394],
+          [21395]
+        ],
+        "sizes": 57249,
+        "center": 21468.375,
+        "confidence_level": 0.476231368439996
+      },
+      "confidence_hex": "0x1.e7a932231dcecp-2",
+      "center_hex": "0x1.4f718p+14",
+      "expected": {
+        "statistics": [21393, 21394, 21395],
+        "new_statistics": [],
+        "sizes": [57249, 57249, 57249],
+        "new_sizes": [],
+        "center": 21468.375,
+        "std_dev": 115.754239666496,
+        "limits": [
+          [21394, 21542]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.476231368439996,
+        "violations": {
+          "beyond_limits": [1],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "np_toms_beta_asymptotic_upper",
+      "chart_type": "np",
+      "input": {
+        "data": [
+          [45171],
+          [45172],
+          [45173]
+        ],
+        "sizes": 55532,
+        "center": 45119.75,
+        "confidence_level": 0.433183273509209
+      },
+      "confidence_hex": "0x1.bb94656395c92p-2",
+      "center_hex": "0x1.607f8p+15",
+      "expected": {
+        "statistics": [45171, 45172, 45173],
+        "new_statistics": [],
+        "sizes": [55532, 55532, 55532],
+        "new_sizes": [],
+        "center": 45119.75,
+        "std_dev": 91.8000420099595,
+        "limits": [
+          [45067, 45172]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.433183273509209,
+        "violations": {
+          "beyond_limits": [3],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "c_poisson_gamma_jump",
+      "chart_type": "c",
+      "input": {
+        "data": [
+          [287],
+          [288],
+          [289]
+        ],
+        "center": 268.964878269744,
+        "confidence_level": 0.764852452080514
+      },
+      "confidence_hex": "0x1.879abd97e705cp-1",
+      "center_hex": "0x1.0cf70243252b6p+8",
+      "expected": {
+        "statistics": [287, 288, 289],
+        "new_statistics": [],
+        "sizes": [1, 1, 1],
+        "new_sizes": [],
+        "center": 268.964878269744,
+        "std_dev": 16.9705627484771,
+        "limits": [
+          [250, 288]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.764852452080514,
+        "violations": {
+          "beyond_limits": [3],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "c_poisson_upper_jump",
+      "chart_type": "c",
+      "input": {
+        "data": [
+          [195],
+          [196],
+          [197]
+        ],
+        "center": 187.87371161268,
+        "confidence_level": 0.475678044550304
+      },
+      "confidence_hex": "0x1.e7182533133c8p-2",
+      "center_hex": "0x1.77bf5720e5315p+7",
+      "expected": {
+        "statistics": [195, 196, 197],
+        "new_statistics": [],
+        "sizes": [1, 1, 1],
+        "new_sizes": [],
+        "center": 187.87371161268,
+        "std_dev": 14,
+        "limits": [
+          [179, 196]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.475678044550304,
+        "violations": {
+          "beyond_limits": [3],
+          "violating_runs": []
+        }
+      }
+    },
+    {
+      "id": "c_poisson_lower_jump",
+      "chart_type": "c",
+      "input": {
+        "data": [
+          [23],
+          [24],
+          [25]
+        ],
+        "center": 31.7349269718759,
+        "confidence_level": 0.808931951596151
+      },
+      "confidence_hex": "0x1.9e2c542997006p-1",
+      "center_hex": "0x1.fbc242c8d27c3p+4",
+      "expected": {
+        "statistics": [23, 24, 25],
+        "new_statistics": [],
+        "sizes": [1, 1, 1],
+        "new_sizes": [],
+        "center": 31.7349269718759,
+        "std_dev": 4.89897948556636,
+        "limits": [
+          [24, 39]
+        ],
+        "nsigmas": null,
+        "confidence_level": 0.808931951596151,
+        "violations": {
+          "beyond_limits": [1],
+          "violating_runs": []
+        }
+      }
+    }
+  ],
+  "poisson_probes": [
+    {
+      "p": "0x1.a89f88f8d13aap-1",
+      "mean": "0x1.7f3a118f9ca6ap-3",
+      "upper": false,
+      "quantile": "0x0p+0"
+    },
+    {
+      "p": "0x1.a89f88f8d13abp-1",
+      "mean": "0x1.7f3a118f9ca6ap-3",
+      "upper": false,
+      "quantile": "0x0p+0"
+    },
+    {
+      "p": "0x1.a89f88f8d13acp-1",
+      "mean": "0x1.7f3a118f9ca6ap-3",
+      "upper": false,
+      "quantile": "0x1p+0"
+    },
+    {
+      "p": "0x1.5d81dc1cbb17ep-3",
+      "mean": "0x1.7f3a118f9ca6ap-3",
+      "upper": true,
+      "quantile": "0x1p+0"
+    },
+    {
+      "p": "0x1.5d81dc1cbb17fp-3",
+      "mean": "0x1.7f3a118f9ca6ap-3",
+      "upper": true,
+      "quantile": "0x1p+0"
+    },
+    {
+      "p": "0x1.5d81dc1cbb18p-3",
+      "mean": "0x1.7f3a118f9ca6ap-3",
+      "upper": true,
+      "quantile": "0x0p+0"
+    },
+    {
+      "p": "0x1.baeaeffa070b1p-2",
+      "mean": "0x1.ad19d75160915p-1",
+      "upper": false,
+      "quantile": "0x0p+0"
+    },
+    {
+      "p": "0x1.baeaeffa070b2p-2",
+      "mean": "0x1.ad19d75160915p-1",
+      "upper": false,
+      "quantile": "0x0p+0"
+    },
+    {
+      "p": "0x1.baeaeffa070b3p-2",
+      "mean": "0x1.ad19d75160915p-1",
+      "upper": false,
+      "quantile": "0x1p+0"
+    },
+    {
+      "p": "0x1.228a8802fc7a4p-1",
+      "mean": "0x1.ad19d75160915p-1",
+      "upper": true,
+      "quantile": "0x1p+0"
+    },
+    {
+      "p": "0x1.228a8802fc7a5p-1",
+      "mean": "0x1.ad19d75160915p-1",
+      "upper": true,
+      "quantile": "0x1p+0"
+    },
+    {
+      "p": "0x1.228a8802fc7a6p-1",
+      "mean": "0x1.ad19d75160915p-1",
+      "upper": true,
+      "quantile": "0x0p+0"
+    },
+    {
+      "p": "0x1.78b56362cef43p-1",
+      "mean": "0x1p+0",
+      "upper": false,
+      "quantile": "0x1p+0"
+    },
+    {
+      "p": "0x1.78b56362cef44p-1",
+      "mean": "0x1p+0",
+      "upper": false,
+      "quantile": "0x1p+0"
+    },
+    {
+      "p": "0x1.78b56362cef45p-1",
+      "mean": "0x1p+0",
+      "upper": false,
+      "quantile": "0x1p+1"
+    },
+    {
+      "p": "0x1.0e95393a62186p-2",
+      "mean": "0x1p+0",
+      "upper": true,
+      "quantile": "0x1p+1"
+    },
+    {
+      "p": "0x1.0e95393a62187p-2",
+      "mean": "0x1p+0",
+      "upper": true,
+      "quantile": "0x1p+1"
+    },
+    {
+      "p": "0x1.0e95393a62188p-2",
+      "mean": "0x1p+0",
+      "upper": true,
+      "quantile": "0x1p+0"
+    },
+    {
+      "p": "0x1.fb16db5f42f8ep-2",
+      "mean": "0x1.fbc242c8d27c3p+4",
+      "upper": false,
+      "quantile": "0x1.fp+4"
+    },
+    {
+      "p": "0x1.fb16db5f42f8fp-2",
+      "mean": "0x1.fbc242c8d27c3p+4",
+      "upper": false,
+      "quantile": "0x1.fp+4"
+    },
+    {
+      "p": "0x1.fb16db5f42f9p-2",
+      "mean": "0x1.fbc242c8d27c3p+4",
+      "upper": false,
+      "quantile": "0x1p+5"
+    },
+    {
+      "p": "0x1.027492505e837p-1",
+      "mean": "0x1.fbc242c8d27c3p+4",
+      "upper": true,
+      "quantile": "0x1p+5"
+    },
+    {
+      "p": "0x1.027492505e838p-1",
+      "mean": "0x1.fbc242c8d27c3p+4",
+      "upper": true,
+      "quantile": "0x1p+5"
+    },
+    {
+      "p": "0x1.027492505e839p-1",
+      "mean": "0x1.fbc242c8d27c3p+4",
+      "upper": true,
+      "quantile": "0x1.fp+4"
+    },
+    {
+      "p": "0x1.f892647e08306p-2",
+      "mean": "0x1.0cf70243252b6p+8",
+      "upper": false,
+      "quantile": "0x1.0cp+8"
+    },
+    {
+      "p": "0x1.f892647e08307p-2",
+      "mean": "0x1.0cf70243252b6p+8",
+      "upper": false,
+      "quantile": "0x1.0cp+8"
+    },
+    {
+      "p": "0x1.f892647e08308p-2",
+      "mean": "0x1.0cf70243252b6p+8",
+      "upper": false,
+      "quantile": "0x1.0dp+8"
+    },
+    {
+      "p": "0x1.03b6cdc0fbe7bp-1",
+      "mean": "0x1.0cf70243252b6p+8",
+      "upper": true,
+      "quantile": "0x1.0dp+8"
+    },
+    {
+      "p": "0x1.03b6cdc0fbe7cp-1",
+      "mean": "0x1.0cf70243252b6p+8",
+      "upper": true,
+      "quantile": "0x1.0dp+8"
+    },
+    {
+      "p": "0x1.03b6cdc0fbe7dp-1",
+      "mean": "0x1.0cf70243252b6p+8",
+      "upper": true,
+      "quantile": "0x1.0cp+8"
+    },
+    {
+      "p": "0x1.006e3cb9365f4p-1",
+      "mean": "0x1.86ap+16",
+      "upper": false,
+      "quantile": "0x1.86ap+16"
+    },
+    {
+      "p": "0x1.006e3cb9365f5p-1",
+      "mean": "0x1.86ap+16",
+      "upper": false,
+      "quantile": "0x1.86ap+16"
+    },
+    {
+      "p": "0x1.006e3cb9365f6p-1",
+      "mean": "0x1.86ap+16",
+      "upper": false,
+      "quantile": "0x1.86a1p+16"
+    },
+    {
+      "p": "0x1.ff23868d93414p-2",
+      "mean": "0x1.86ap+16",
+      "upper": true,
+      "quantile": "0x1.86a1p+16"
+    },
+    {
+      "p": "0x1.ff23868d93415p-2",
+      "mean": "0x1.86ap+16",
+      "upper": true,
+      "quantile": "0x1.86a1p+16"
+    },
+    {
+      "p": "0x1.ff23868d93416p-2",
+      "mean": "0x1.86ap+16",
+      "upper": true,
+      "quantile": "0x1.86ap+16"
+    },
+    {
+      "p": "0x0p+0",
+      "mean": "0x0p+0",
+      "upper": false,
+      "quantile": "0x0p+0"
+    },
+    {
+      "p": "0x1.e666666666666p-1",
+      "mean": "0x0p+0",
+      "upper": false,
+      "quantile": "0x0p+0"
+    },
+    {
+      "p": "0x1.fffffffffffffp-1",
+      "mean": "0x0p+0",
+      "upper": false,
+      "quantile": "0x0p+0"
+    },
+    {
+      "p": "0x1p+0",
+      "mean": "0x0p+0",
+      "upper": false,
+      "quantile": "0x0p+0"
+    },
+    {
+      "p": "0x0p+0",
+      "mean": "0x1.8p+0",
+      "upper": false,
+      "quantile": "0x0p+0"
+    },
+    {
+      "p": "0x1.e666666666666p-1",
+      "mean": "0x1.8p+0",
+      "upper": false,
+      "quantile": "0x1p+2"
+    },
+    {
+      "p": "0x1.fffffffffffffp-1",
+      "mean": "0x1.8p+0",
+      "upper": false,
+      "quantile": "0x1.3p+4"
+    },
+    {
+      "p": "0x1p+0",
+      "mean": "0x1.8p+0",
+      "upper": false,
+      "quantile": "Inf"
+    },
+    {
+      "p": "0x0p+0",
+      "mean": "0x1.1c37937e08p+53",
+      "upper": false,
+      "quantile": "0x0p+0"
+    },
+    {
+      "p": "0x1.e666666666666p-1",
+      "mean": "0x1.1c37937e08p+53",
+      "upper": false,
+      "quantile": "0x1.1c3793cc76c79p+53"
+    },
+    {
+      "p": "0x1.fffffffffffffp-1",
+      "mean": "0x1.1c37937e08p+53",
+      "upper": false,
+      "quantile": "0x1.1c3794f4c1ad8p+53"
+    },
+    {
+      "p": "0x1p+0",
+      "mean": "0x1.1c37937e08p+53",
+      "upper": false,
+      "quantile": "Inf"
+    },
+    {
+      "p": "0x0p+0",
+      "mean": "0x1.5af1d78b58c4p+66",
+      "upper": false,
+      "quantile": "0x0p+0"
+    },
+    {
+      "p": "0x1.e666666666666p-1",
+      "mean": "0x1.5af1d78b58c4p+66",
+      "upper": false,
+      "quantile": "0x1.5af1d78c4dde3p+66"
+    },
+    {
+      "p": "0x1.fffffffffffffp-1",
+      "mean": "0x1.5af1d78b58c4p+66",
+      "upper": false,
+      "quantile": "0x1.5af1d78febc85p+66"
+    },
+    {
+      "p": "0x1p+0",
+      "mean": "0x1.5af1d78b58c4p+66",
+      "upper": false,
+      "quantile": "Inf"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "reference": {
+    "qcc_version": "2.7"
+  },
+  "cases": [
+    {
+      "id": "qcc_help_defects",
+      "counts": [80, 27, 66, 94, 33],
+      "integer32": false,
+      "overflow": false,
+      "labels": ["price code", "schedule date", "supplier code", "contact num.", "part num."],
+      "categories": ["contact num.", "price code", "supplier code", "part num.", "schedule date"],
+      "frequencies": [94, 80, 66, 33, 27],
+      "cumulative_frequencies": [94, 174, 240, 273, 300],
+      "percentages": [31.3333333333333, 26.6666666666667, 22, 11, 9],
+      "cumulative_percentages": [31.3333333333333, 58, 80, 91, 100]
+    },
+    {
+      "id": "stable_ties",
+      "counts": [2, 8, 2, 8, 0],
+      "integer32": false,
+      "overflow": false,
+      "labels": ["zero", "z", "alpha", "a", "empty"],
+      "categories": ["z", "a", "zero", "alpha", "empty"],
+      "frequencies": [8, 8, 2, 2, 0],
+      "cumulative_frequencies": [8, 16, 18, 20, 20],
+      "percentages": [40, 40, 10, 10, 0],
+      "cumulative_percentages": [40, 80, 90, 100, 100]
+    },
+    {
+      "id": "duplicate_labels",
+      "counts": [0, 4, 2, 4],
+      "integer32": false,
+      "overflow": false,
+      "labels": ["A", "A", "", "A"],
+      "categories": ["A", "A", "", "A"],
+      "frequencies": [4, 4, 2, 0],
+      "cumulative_frequencies": [4, 8, 10, 10],
+      "percentages": [40, 40, 20, 0],
+      "cumulative_percentages": [40, 80, 100, 100]
+    },
+    {
+      "id": "unnamed_beyond_z",
+      "counts": [0.25, 0.5, 0.25, 0.5, 0.25, 0.5, 0.25, 0.5, 0.25, 0.5, 0.25, 0.5, 0.25, 0.5, 0.25, 0.5, 0.25, 0.5, 0.25, 0.5, 0.25, 0.5, 0.25, 0.5, 0.25, 0.5, 0.25, 0.5, 0.25, 0.5, 0.25, 0.5],
+      "integer32": false,
+      "overflow": false,
+      "labels": null,
+      "categories": ["B", "D", "F", "H", "J", "L", "N", "P", "R", "T", "V", "X", "Z", "B1", "D1", "F1", "A", "C", "E", "G", "I", "K", "M", "O", "Q", "S", "U", "W", "Y", "A1", "C1", "E1"],
+      "frequencies": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+      "cumulative_frequencies": [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.25, 8.5, 8.75, 9, 9.25, 9.5, 9.75, 10, 10.25, 10.5, 10.75, 11, 11.25, 11.5, 11.75, 12],
+      "percentages": [4.16666666666667, 4.16666666666667, 4.16666666666667, 4.16666666666667, 4.16666666666667, 4.16666666666667, 4.16666666666667, 4.16666666666667, 4.16666666666667, 4.16666666666667, 4.16666666666667, 4.16666666666667, 4.16666666666667, 4.16666666666667, 4.16666666666667, 4.16666666666667, 2.08333333333333, 2.08333333333333, 2.08333333333333, 2.08333333333333, 2.08333333333333, 2.08333333333333, 2.08333333333333, 2.08333333333333, 2.08333333333333, 2.08333333333333, 2.08333333333333, 2.08333333333333, 2.08333333333333, 2.08333333333333, 2.08333333333333, 2.08333333333333],
+      "cumulative_percentages": [4.16666666666667, 8.33333333333333, 12.5, 16.6666666666667, 20.8333333333333, 25, 29.1666666666667, 33.3333333333333, 37.5, 41.6666666666667, 45.8333333333333, 50, 54.1666666666667, 58.3333333333333, 62.5, 66.6666666666667, 68.75, 70.8333333333333, 72.9166666666667, 75, 77.0833333333333, 79.1666666666667, 81.25, 83.3333333333333, 85.4166666666667, 87.5, 89.5833333333333, 91.6666666666667, 93.75, 95.8333333333333, 97.9166666666667, 100]
+    },
+    {
+      "id": "zero_total",
+      "counts": [0, 0],
+      "integer32": false,
+      "overflow": false,
+      "labels": null,
+      "categories": ["A", "B"],
+      "frequencies": [0, 0],
+      "cumulative_frequencies": [0, 0],
+      "percentages": [null, null],
+      "cumulative_percentages": [null, null]
+    },
+    {
+      "id": "singleton",
+      "counts": [3],
+      "integer32": false,
+      "overflow": false,
+      "labels": null,
+      "categories": ["A"],
+      "frequencies": [3],
+      "cumulative_frequencies": [3],
+      "percentages": [100],
+      "cumulative_percentages": [100]
+    },
+    {
+      "id": "empty",
+      "counts": [],
+      "integer32": false,
+      "overflow": false,
+      "labels": null,
+      "categories": [],
+      "frequencies": [],
+      "cumulative_frequencies": [],
+      "percentages": [],
+      "cumulative_percentages": []
+    },
+    {
+      "id": "missing_counts",
+      "counts": [1, null, 0, 6, null],
+      "integer32": false,
+      "overflow": false,
+      "labels": null,
+      "categories": ["D", "A", "C", "B", "E"],
+      "frequencies": [6, 1, 0, null, null],
+      "cumulative_frequencies": [6, 7, 7, null, null],
+      "percentages": [85.7142857142857, 14.2857142857143, 0, null, null],
+      "cumulative_percentages": [85.7142857142857, 100, 100, null, null]
+    },
+    {
+      "id": "all_missing",
+      "counts": [null, null],
+      "integer32": false,
+      "overflow": false,
+      "labels": null,
+      "categories": ["A", "B"],
+      "frequencies": [null, null],
+      "cumulative_frequencies": [null, null],
+      "percentages": [null, null],
+      "cumulative_percentages": [null, null]
+    },
+    {
+      "id": "signed_inputs",
+      "counts": [-5, -2, 4, 3],
+      "integer32": false,
+      "overflow": false,
+      "labels": null,
+      "categories": ["C", "D", "B", "A"],
+      "frequencies": [4, 3, -2, -5],
+      "cumulative_frequencies": [4, 7, 5, 0],
+      "percentages": [57.1428571428571, 42.8571428571429, -28.5714285714286, -71.4285714285714],
+      "cumulative_percentages": [57.1428571428571, 100, 71.4285714285714, 0]
+    },
+    {
+      "id": "extended_cumulative",
+      "counts": [1e+16, 1, 1, -1e+16],
+      "integer32": false,
+      "overflow": false,
+      "labels": null,
+      "categories": ["A", "B", "C", "D"],
+      "frequencies": [1e+16, 1, 1, -1e+16],
+      "cumulative_frequencies": [1e+16, 1e+16, 1e+16, 2],
+      "percentages": [100, 1e-14, 1e-14, -100],
+      "cumulative_percentages": [100, 100, 100, 2e-14]
+    },
+    {
+      "id": "extended_rounding",
+      "counts": [1e+18, 0.01, -1e+18],
+      "integer32": false,
+      "overflow": false,
+      "labels": null,
+      "categories": ["A", "B", "C"],
+      "frequencies": [1e+18, 0.01, -1e+18],
+      "cumulative_frequencies": [1e+18, 1e+18, 0],
+      "percentages": [100, 1e-18, -100],
+      "cumulative_percentages": [100, 100, 0]
+    },
+    {
+      "id": "integer32",
+      "counts": [6, 1, 6],
+      "integer32": true,
+      "overflow": false,
+      "labels": null,
+      "categories": ["A", "C", "B"],
+      "frequencies": [6, 6, 1],
+      "cumulative_frequencies": [6, 12, 13],
+      "percentages": [46.1538461538462, 46.1538461538462, 7.69230769230769],
+      "cumulative_percentages": [46.1538461538462, 92.3076923076923, 100]
+    },
+    {
+      "id": "integer32_overflow",
+      "counts": [2147483647, 2, -2],
+      "integer32": true,
+      "overflow": true,
+      "labels": null,
+      "categories": ["A", "B", "C"],
+      "frequencies": [2147483647, 2, -2],
+      "cumulative_frequencies": [2147483647, null, null],
+      "percentages": [100, 9.31322575049159e-08, -9.31322575049159e-08],
+      "cumulative_percentages": [100, null, null]
+    }
+  ]
+}

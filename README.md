@@ -1,5 +1,7 @@
 # pyqcc
 
+简体中文 · [English](README.en.md)
+
 面向 Python 3.13 的统计过程控制库。提供九种单变量 Shewhart 图、多变量 Hotelling T² 图与控制椭圆、OC 曲线、Pareto 分析、组内标准差估计、过度离散检验、过程能力分析及 EWMA、CUSUM 图。分析结果可用于下游计算、纯文本报告和可选的 Matplotlib 绘图。[CRAN qcc](https://cran.r-project.org/package=qcc)
 
 pyqcc 采用 GNU 通用公共许可证第 2 版或任何后续版本（`GPL-2.0-or-later`）。统计实现以 Luca Scrucca 的 qcc 2.7 为参照，部分数值与绘图算法改编自 R 源码。[许可证全文](LICENSE) · [上游版权与数据来源](THIRD_PARTY_NOTICES.md)
@@ -69,7 +71,7 @@ rules = {
     "beyond_limits": beyond_limits,
     "same_side_5": lambda result: violating_runs(result, run_length=5),
 }
-chart = xbar(trial, newdata=[[10.6, 10.7]], rules=rules)
+custom_chart = xbar(trial, newdata=[[10.6, 10.7]], rules=rules)
 ```
 
 #### Nelson 八条规则
@@ -90,15 +92,15 @@ chart = xbar(trial, newdata=[[10.6, 10.7]], rules=rules)
 ```python
 from pyqcc import xbar_one
 
-chart = xbar_one(
+nelson_chart = xbar_one(
     [0.2] * 7,
     newdata=[0.2, 0.2, 3.5],
     center=0,
     std_dev=1,
     rules=("qcc", "nelson"),
 )
-print(chart.violations["nelson_2"])  # (8, 9)
-print(chart.violations["nelson_1"])  # (9,)
+print(nelson_chart.violations["nelson_2"])  # (8, 9)
+print(nelson_chart.violations["nelson_1"])  # (9,)
 ```
 
 每次报警记录**完整窗口的末点**，按时间升序返回校准段接监控段的全局 0-based 索引。重叠窗口分别报告。例如统计量为 `[2.5, 2.5, 0]`、中心为 0、σ 为 1 时，第 5 条在索引 2 报警。同一点可命中多条规则。第 3、4 条比较绘出的原始统计量，相邻值相等会中断趋势或交替。非有限观测或中心会中断窗口，零或无效的 σ 会中断依赖 σ 的规则。第 2 条的长度固定为 9，`run_length` 用于 qcc 的连续链。

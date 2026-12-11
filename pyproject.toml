@@ -24,6 +24,7 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 source-include = [
     ".python-version",
+    "README.en.md",
     "uv.lock",
     "examples/*.py",
     "scripts/*.R",
